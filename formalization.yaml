@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Least-Perimeter Ellipse Enclosing a Planar Triangle (MathOverflow 429112)"
+  description: >-
+    Self-contained Lean 4 resolution of both questions posed by Nandakumar R in
+    MathOverflow question 429112 (asked August 24, 2022; edited October 8, 2022),
+    together with the companion 16-page AMS LaTeX paper in
+    paper/mathoverflow_429112.tex. Over four Mathlib imports, proves that every
+    noncollinear planar triangle admits a least-perimeter enclosing ellipse with
+    unique closed filled region (uniquely fixing the center and unordered
+    semiaxis pair), characterizes optimality across all ellipses including
+    circles by a necessary and sufficient five-moment complete-elliptic-integral
+    contact certificate with unique positive weights summing to the perimeter,
+    establishes unconditional three-vertex boundary contact and a five-point
+    Caratheodory extension to general bounded nondegenerate planar sets, proves
+    the global (0, infinity) bijection and logarithmic high-eccentricity
+    asymptotics of the elliptic virial ratio with acute unit-circle moduli
+    reconstruction, establishes four-way Steiner-centroid-circle-equilateral
+    rigidity and sharp logarithmic thin-isosceles asymptotics, and determines
+    the unattained inscribed ellipse perimeter supremum 2 * maxSide together
+    with the exact outer-to-inner perimeter ratio range (1, pi / sqrt 3].
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.MG", "math.OC"]
+  msc2020: ["52A40", "52A10", "49K35", "51M04", "51M16"]
+
+sources:
+  - title: "The Least-Perimeter Ellipse Enclosing a Planar Triangle"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_429112.tex"
+    relationship: "other"
+    note: "Original resolution of both questions of MathOverflow question 429112 via inverse 2x2 positive-definite shape-operator strict convexity, global C^1 directional derivatives across the circular locus, five-point Caratheodory KKT duality, the elliptic virial-ratio bijection and logarithmic asymptotics, four-way equilateral rigidity, and central-symmetrization plus Jung bounds for the outer-to-inner perimeter ratio; formalized in Mathoverflow429112.lean with AMS paper paper/mathoverflow_429112.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Ellipse of least perimeter that contains a given triangle"
+    authors:
+      - "Nandakumar R"
+    type: "website"
+    location: "https://mathoverflow.net/questions/429112"
+    relationship: "background"
+    note: "Source MathOverflow question 429112 (asked August 24, 2022; edited October 8, 2022), asking to characterize the least-perimeter ellipse enclosing a planar triangle (including three-vertex contact and thin-isosceles center behavior in Note 1) and whether the ratio between the least enclosing ellipse perimeter and the largest inscribed ellipse perimeter is constant across triangles (A further question)."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete proof over four Mathlib imports of all ten exported theorems:
+    (1) perimeter_and_axisSlope_calculus;
+    (2) virialRatio_bijection_and_asymptotics; (3) mathoverflow_429112;
+    (4) certificate_weights_unique_pos_and_sum;
+    (5) least_perimeter_ellipse_for_set;
+    (6) acute_angle_moduli_parametrization;
+    (7) steiner_centroid_circle_equilateral_iff;
+    (8) thin_isosceles_asymptotics;
+    (9) inscribed_perimeter_sup_and_unattained; and
+    (10) perimeterRatio_range_and_equilateral_rigidity.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 2 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 429112 (August 24, 2022); formalized directly over four Mathlib imports without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents developed the proofs and companion theorems, formalized Mathoverflow429112.lean, and prepared paper/mathoverflow_429112.tex."
+
+fidelity:
+  divergences: >-
+    None. Planar triangles are noncollinear triples v : Fin 3 -> R x R;
+    nondegenerate ellipses E = (center, angle, a, b) with 0 < a and 0 < b carry
+    their exact closed Euclidean filled region and exact complete-elliptic-
+    integral arc-length perimeter and first-axis partial derivative; enclosure
+    and inscription into the closed convex hull triangleHull v are defined
+    directly without extra symmetry or non-circularity assumptions; and the
+    second question is formalized using the exact supremum over all
+    nondegenerate inscribed ellipses (proved strictly unattained and equal to
+    2 * maxSide v).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel, leanchecker, and comparator across all ten exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity check against MathOverflow question 429112, and programmatic declaration-level alignment check against paper/mathoverflow_429112.tex."
+
+alignment:
+  namespace: "Mathoverflow429112"
+  statements:
+    - source: "Theorem 1.3(1) and Lemma 2.1 (paper/mathoverflow_429112.tex); integral identities, homogeneity, bounds, Euler law, and partial derivatives of perimeter and axisSlope"
+      lean: "Mathoverflow429112.perimeter_and_axisSlope_calculus"
+      module: "Mathoverflow429112"
+      status: "proved"
+      note: "Establishes quarter-turn and full-period integral representations, symmetry, homogeneity, circular values, linear bounds, partial derivatives, Euler homogeneity, and strict monotonicity for perimeter and axisSlope."
+    - source: "Theorem 1.3(2) and Lemmas 2.2-2.3 (paper/mathoverflow_429112.tex); global bijection, power bounds, and logarithmic asymptotics of virialRatio"
+      lean: "Mathoverflow429112.virialRatio_bijection_and_asymptotics"
+      module: "Mathoverflow429112"
+      status: "proved"
+      note: "Proves that virialRatio is a continuous strictly increasing bijection of (0, infinity) onto itself with virialRatio 1 = 1, inversion symmetry, r < virialRatio r < r^2 for r > 1, and exact logarithmic asymptotics as r -> infinity."
+    - source: "Theorem 1.2(1)-(3) (paper/mathoverflow_429112.tex); existence, filled-region uniqueness, five-moment certificate equivalence, and three-vertex contact for MathOverflow question 429112"
+      lean: "Mathoverflow429112.mathoverflow_429112"
+      module: "Mathoverflow429112"
+      status: "proved"
+      note: "Proves for every noncollinear triangle v that a least-perimeter enclosing ellipse exists with unique filled region, Least v E holds iff Encloses v E and Certificate v E, and every vertex of v lies on the boundary ellipse."
+    - source: "Theorem 1.2(1),(3) (paper/mathoverflow_429112.tex); unique positive contact weights, Euler sum, and center/semiaxis uniqueness"
+      lean: "Mathoverflow429112.certificate_weights_unique_pos_and_sum"
+      module: "Mathoverflow429112"
+      status: "proved"
+      note: "Shows that for every optimal ellipse of a noncollinear triangle, the three contact weights are unique, strictly positive, and sum to perimeter E.a E.b, and every optimal ellipse shares the same center and unordered semiaxis pair."
+    - source: "Theorem 1.2(4) (paper/mathoverflow_429112.tex); five-point Caratheodory characterization for general bounded nondegenerate planar sets"
+      lean: "Mathoverflow429112.least_perimeter_ellipse_for_set"
+      module: "Mathoverflow429112"
+      status: "proved"
+      note: "Extends existence, filled-region uniqueness, and necessary and sufficient five-moment optimality (with at most five boundary points of closure K) to all bounded planar sets containing three noncollinear points."
+    - source: "Theorem 1.3(3) (paper/mathoverflow_429112.tex); acute unit-circle contact triples and unique inverse aspect-ratio moduli"
+      lean: "Mathoverflow429112.acute_angle_moduli_parametrization"
+      module: "Mathoverflow429112"
+      status: "proved"
+      note: "Proves strict acuteness of the normalized contact triangle and unique reconstruction of optimal triangle-ellipse pairs from balanced unit-circle triples via virialRatio."
+    - source: "Theorem 1.4 (paper/mathoverflow_429112.tex); four-way Steiner-centroid-circle-equilateral rigidity"
+      lean: "Mathoverflow429112.steiner_centroid_circle_equilateral_iff"
+      module: "Mathoverflow429112"
+      status: "proved"
+      note: "Proves pairwise equivalence between E being a Steiner minimum-area circumellipse of v, E.center = centroid v, E.a = E.b, and IsEquilateral v."
+    - source: "Theorem 1.5 (paper/mathoverflow_429112.tex); symmetric isosceles reduction, center trichotomy, and logarithmic thin-triangle asymptotics"
+      lean: "Mathoverflow429112.thin_isosceles_asymptotics"
+      module: "Mathoverflow429112"
+      status: "proved"
+      note: "Reduces isoscelesTriangle eps h to a unique root u in (0, 1) of virialRatio ((h / eps) * u) = (1 - u^2) / (2 * u^2), proves the center trichotomy around h / 3, and establishes the exact logarithmic limits of h / 2 - c_y, P_min - 2 * h, and min(a, b) as eps -> 0+."
+    - source: "Theorem 1.6(1) (paper/mathoverflow_429112.tex); strict upper bound and unattained supremum for inscribed ellipse perimeters"
+      lean: "Mathoverflow429112.inscribed_perimeter_sup_and_unattained"
+      module: "Mathoverflow429112"
+      status: "proved"
+      note: "Proves that every nondegenerate ellipse inscribed in triangleHull v has perimeter strictly less than 2 * maxSide v and that supInscribedPerimeter v = 2 * maxSide v."
+    - source: "Theorem 1.6(2)-(3) (paper/mathoverflow_429112.tex); exact range (1, pi / sqrt 3] and equilateral rigidity of perimeterRatio"
+      lean: "Mathoverflow429112.perimeterRatio_range_and_equilateral_rigidity"
+      module: "Mathoverflow429112"
+      status: "proved"
+      note: "Proves 1 < perimeterRatio v <= pi / sqrt 3 for every noncollinear triangle, attainment of pi / sqrt 3 iff v is equilateral, nonconstancy, and exact surjectivity onto Set.Ioc 1 (pi / sqrt 3)."

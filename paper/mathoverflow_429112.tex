@@ -1,0 +1,1523 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+\raggedbottom
+\setlength{\emergencystretch}{1.4em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sph}{\mathbb{S}^1}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\Sym}{\mathrm{Sym}_2}
+\newcommand{\SPD}{\mathrm{SPD}_2}
+\newcommand{\conv}{\mathrm{conv}}
+\newcommand{\cone}{\mathrm{cone}}
+\newcommand{\coord}{\mathrm{coord}}
+\newcommand{\reg}{\mathrm{region}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\rmRe}{\mathrm{Re}}
+\newcommand{\rmi}{\mathrm{i}}
+\newcommand{\rmF}{\mathrm{F}}
+\newcommand{\rmout}{\mathrm{out}}
+\newcommand{\rmin}{\mathrm{in}}
+\newcommand{\rmint}{\mathrm{int}}
+\newcommand{\rmmid}{\mathrm{mid}}
+\newcommand{\rmT}{\mathsf{T}}
+\newcommand{\lmin}{\lambda_{\min}}
+\newcommand{\lmax}{\lambda_{\max}}
+\newcommand{\smax}{s_{\max}}
+\newcommand{\Pout}{P_{\min}^{\rmout}}
+\newcommand{\Pin}{P_{\sup}^{\rmin}}
+\newcommand{\leandecl}[2]{{\renewcommand{\_}{\textunderscore\allowbreak}\texttt{#1}} (\texttt{\#L#2})}
+\newcommand{\leanid}[1]{{\renewcommand{\_}{\textunderscore\allowbreak}\texttt{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\title[The Least-Perimeter Ellipse Enclosing a Planar Triangle]{The Least-Perimeter Ellipse Enclosing a Planar Triangle}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 52A40, 52A10; Secondary 49K35, 51M04, 51M16}
+\keywords{Minimum-perimeter enclosing ellipse, circumellipse, Steiner circumellipse, Loewner--John ellipsoid, complete elliptic integrals, virial moment balance, eigenvalue majorization, Jung inequality, inscribed ellipse perimeter}
+
+\begin{document}
+
+\begin{abstract}
+We resolve both parts of MathOverflow Question 429112 (posted on August 24,
+2022 and revised on October 8, 2022 by Nandakumar R) on characterizing the
+ellipse of least perimeter enclosing a planar triangle, the asymptotic center
+position for thin isosceles triangles, and whether the ratio between the least
+enclosing ellipse perimeter and the supremal inscribed ellipse perimeter is
+constant across triangles.
+
+For every noncollinear triangle $v = (v_0, v_1, v_2)$ in $\R^2$, we prove via
+an inverse positive-definite shape-operator parametrization
+$(A, q) \in \SPD \times \R^2$ and two-dimensional eigenvalue majorization that
+a least-perimeter enclosing ellipse $E$ exists and has a unique closed filled
+region, uniquely determining both its center and its unordered semiaxis pair
+$\{a, b\}$. Writing $P(a, b)$ for the arc-length perimeter and
+$S(a, b) = \partial_a P(a, b)$ for its first semiaxis derivative, we show that
+an enclosing ellipse $E$ (including in the circular case $a = b$) minimizes
+perimeter if and only if the normalized principal-frame vertices
+$y_i = (y_{i,1}, y_{i,2})$ admit three nonnegative weights $\mu_0, \mu_1, \mu_2$
+satisfying complementary slackness and the five moment equations
+$\sum_i \mu_i y_{i,1} = 0$, $\sum_i \mu_i y_{i,2} = 0$,
+$\sum_i \mu_i y_{i,1} y_{i,2} = 0$, $\sum_i \mu_i y_{i,1}^2 = a\,S(a, b)$, and
+$\sum_i \mu_i y_{i,2}^2 = b\,S(b, a)$. Any such certificate has unique strictly
+positive weights summing to $P(a, b)$ and forces all three vertices onto the
+boundary ellipse, even for arbitrarily obtuse triangles. More generally, every
+bounded planar set $K$ containing three noncollinear points admits a
+filled-region-unique least-perimeter enclosing ellipse characterized by a
+Carath\'eodory certificate of at most five points of $\overline{K}$.
+
+We introduce the elliptic virial ratio $\rho(r) = r\,S(r, 1)/S(1, r)$ and show
+that $\rho : (0, \infty) \to (0, \infty)$ is a continuous strictly increasing
+bijection with $\rho(1) = 1$, $\rho(r^{-1}) = \rho(r)^{-1}$,
+$r < \rho(r) < r^2$ for $r > 1$, and
+$\rho(r) = r^2 / (\log(4 r) - 1 + o(1))$ as $r \to \infty$. This yields a
+unique inverse moduli parametrization by acute unit-circle triples, four-way
+rigidity equating the Steiner circumellipse, centroid center, circle, and
+equilateral cases, and sharp logarithmic asymptotics for thin isosceles
+triangles $T_{\varepsilon, h} = \{(-\varepsilon, 0), (\varepsilon, 0), (0, h)\}$
+proving $h/3 < c_y(\varepsilon) < h/2$ for $0 < \varepsilon < h/\sqrt{3}$ with
+$h/2 - c_y(\varepsilon) \sim \frac{1}{4}\varepsilon\sqrt{\log(h/\varepsilon)}$,
+$\Pout(T_{\varepsilon, h}) - 2 h \sim 2\varepsilon\sqrt{\log(h/\varepsilon)}$,
+and $m(\varepsilon) \sim 2^{-1/2}\sqrt{h\varepsilon}\,(\log(h/\varepsilon))^{-1/4}$
+as $\varepsilon \downarrow 0$. Finally, every nondegenerate ellipse inscribed in
+$\conv(v)$ has perimeter strictly below $\Pin(v) = 2\smax(v)$, where $\smax(v)$
+is the longest side length, and $\Pout(v)/\Pin(v)$ has exact range
+$(1, \pi/\sqrt{3}]$, attaining $\pi/\sqrt{3}$ if and only if $v$ is equilateral.
+All theorems are formalized and verified in Lean 4 using Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Problem statement and historical context}\label{subsec:context}
+
+Extremal ellipses and ellipsoids attached to a convex body $K \subseteq \R^d$
+occupy a central position in convex geometry, geometric analysis, and
+optimization, going back to Jung's circumsphere inequality \cite{Jung1901},
+Behrend's existence and uniqueness theorem for minimum-area enclosing ellipses
+in the plane \cite{Behrend1938}, John's contact characterization of the
+minimum-volume enclosing ellipsoid \cite{John1948}, and the systematic study of
+L\"owner--John ellipsoids by Danzer, Laugwitz, and Lenz
+\cite{DanzerLaugwitzLenz1957}; see also Schneider \cite{Schneider1993} and
+Gruber \cite{Gruber2008,Gruber2011}. For a noncollinear planar triangle
+$v = (v_0, v_1, v_2)$, the minimum-area enclosing ellipse is the Steiner
+circumellipse, centered at the centroid $\frac{1}{3}(v_0 + v_1 + v_2)$ and sent
+to the unit circle by an affine transformation mapping $v$ to an inscribed
+equilateral triangle, while the maximum-area inscribed ellipse is the Steiner
+inellipse, tangent to the three side midpoints; see Kalman \cite{Kalman2008}
+and Minda and Phelps \cite{MindaPhelps2008}. Because area is equiaffine
+invariant, the area ratio of the Steiner circumellipse to the Steiner inellipse
+is identically $4$ (and their linear homothety ratio is $2$) for every
+noncollinear triangle. By contrast, the smallest enclosing circle switches
+combinatorial regime between three-vertex contact on acute triangles and
+two-vertex diameter contact on right or obtuse triangles; its exact computation
+is a standard primitive in computational geometry \cite{GartnerSchonherr1998}.
+
+Replacing the affine-invariant area $\pi a b$ by the Euclidean perimeter
+\[
+  P(a, b) = \int_0^{2\pi} \sqrt{a^2 \cos^2 t + b^2 \sin^2 t}\, dt
+\]
+breaks affine invariance: $P(a, b)$ is a complete elliptic integral of the
+second kind coupled directly to the Euclidean principal semiaxes $(a, b)$.
+Motivated by minimum-perimeter and oriented convex container problems for
+planar polygons \cite{Nandakumar2018}, Nandakumar R posed MathOverflow Question
+429112 on August 24, 2022 (revised October 8, 2022) \cite{Nandakumar2022}:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \emph{Characterization and thin-triangle behavior.} For a noncollinear
+  triangle $v$ in $\R^2$, characterize the ellipse $E$ of least perimeter that
+  encloses $v$, including uniqueness, unconditional three-vertex boundary
+  contact (in contrast to smallest enclosing circles of obtuse triangles), the
+  determination of the center, orientation, and semiaxes, and the behavior of
+  the center height for an isosceles triangle of fixed height $h$ as its base
+  tends to $0$, advancing from $h/3$ toward $h/2$ while remaining strictly
+  below $h/2$ (Note 1 in \cite{Nandakumar2022}).
+\item \emph{Outer-to-inner perimeter ratio.} Determine whether the ratio
+  between the perimeter of the smallest ellipse enclosing $v$ and the
+  (supremal) perimeter of the largest ellipse contained in $v$ is a universal
+  constant independent of $v$, by analogy with the Steiner ellipse pair, or
+  varies with the triangle shape (``A further question'' in
+  \cite{Nandakumar2022}).
+\end{enumerate}
+
+In comments on \cite{Nandakumar2022}, user \texttt{user44143} noted that the
+admissible semiaxis locus of circumellipses of a fixed triangle leads to
+high-degree algebraic relations and suggested that the optimal center admits no
+elementary closed-form expression. In the literature on convex bodies and
+spectral optimization, Firey \cite{Firey1964} analyzed mean-width inequalities,
+Bhatia \cite{Bhatia1997} and Lewis \cite{Lewis1996} developed convexity and
+differentiability of orthogonally invariant functions of symmetric matrices, and
+Lasserre \cite{Lasserre2015} studied L\"owner--John ellipsoids for general
+rotation-invariant convex size functionals via positive-definite programming.
+To give a complete, self-contained resolution of both parts of
+\cite{Nandakumar2022}, we establish the explicit complete-elliptic-integral
+five-moment criterion (including global $C^1$ differentiability across the
+circular locus $a = b$), unconditional three-vertex boundary contact, the
+elliptic virial-ratio bijection and acute unit-circle moduli parametrization,
+four-way Steiner--centroid--circle--equilateral rigidity, the logarithmic
+scaling laws of thin isosceles triangles, and the unattained inscribed
+perimeter supremum together with the sharp ratio range $(1, \pi/\sqrt{3}]$.
+
+\subsection{Definitions and main theorems}\label{subsec:main}
+
+For $p = (p_1, p_2)$ and $q = (q_1, q_2)$ in $\R^2$, write
+$\|p\|_2 = \sqrt{p_1^2 + p_2^2}$ and $\langle p, q\rangle = p_1 q_1 + p_2 q_2$.
+We call a labeled triangle $v : \{0, 1, 2\} \to \R^2$ \emph{noncollinear}
+(\leandecl{Noncollinear}{64}) when
+\[
+  (v_{1,1} - v_{0,1})(v_{2,2} - v_{0,2})
+  \ne (v_{1,2} - v_{0,2})(v_{2,1} - v_{0,1}).
+\]
+A nondegenerate \emph{ellipse} $E = (c, \theta, a, b)$ (\leandecl{Ellipse}{69})
+consists of a center $c = (c_1, c_2) \in \R^2$, an axis angle $\theta \in \R$,
+and semiaxes $a > 0$, $b > 0$. Setting
+\[
+  R_\theta =
+  \begin{pmatrix}
+    \cos\theta & \sin\theta \\
+    -\sin\theta & \cos\theta
+  \end{pmatrix},
+  \qquad
+  D_{a,b} =
+  \begin{pmatrix}
+    a^{-1} & 0 \\
+    0 & b^{-1}
+  \end{pmatrix},
+\]
+the normalized principal-axis coordinates (\leandecl{coord}{84}) of
+$p \in \R^2$ are
+\[
+  \coord_E(p)
+  = \biggl(
+      \frac{\cos\theta\,(p_1 - c_1) + \sin\theta\,(p_2 - c_2)}{a},\,
+      \frac{-\sin\theta\,(p_1 - c_1) + \cos\theta\,(p_2 - c_2)}{b}
+    \biggr),
+\]
+and the closed filled region (\leandecl{region}{94}) is
+$\reg(E) = \{p \in \R^2 : \|\coord_E(p)\|_2^2 \le 1\}$. The tuples
+$(c, \theta, a, b)$, $(c, \theta + \pi, a, b)$, $(c, \theta + \pi/2, b, a)$,
+and (when $a = b$) $(c, \theta', a, a)$ for any $\theta' \in \R$ define the
+same set $\reg(E)$. An ellipse $E$ \emph{encloses} a triangle $v$
+(\leandecl{Encloses}{97}) if $v_i \in \reg(E)$ for all $i \in \{0, 1, 2\}$
+(equivalently, $\conv(v) \subseteq \reg(E)$ by convexity), and encloses a set
+$K \subseteq \R^2$ (\leandecl{EnclosesSet}{128}) if $K \subseteq \reg(E)$.
+
+Set $\sigma(a, b, t) = \sqrt{(a\cos t)^2 + (b\sin t)^2}$ (\leandecl{speed}{100})
+and define the perimeter (\leandecl{perimeter}{103}) and first-axis slope
+(\leandecl{axisSlope}{107}) by
+\begin{align}
+  P(a, b) &= 2 \int_0^{\pi/2}
+    \bigl(\sigma(a, b, t) + \sigma(b, a, t)\bigr)\, dt,
+  \label{eq:def-P} \\
+  S(a, b) &= 2 \int_0^{\pi/2}
+    \biggl(\frac{a\cos^2 t}{\sigma(a, b, t)}
+      + \frac{a\sin^2 t}{\sigma(b, a, t)}\biggr) dt.
+  \label{eq:def-S}
+\end{align}
+The change of variable $t \mapsto \pi/2 - t$ gives
+$P(a, b) = 4 \int_0^{\pi/2} \sigma(a, b, t)\, dt
+= \int_0^{2\pi} \sigma(a, b, t)\, dt$ and, for $a, b > 0$,
+$S(a, b) = 4 \int_0^{\pi/2} a\cos^2 t / \sigma(a, b, t)\, dt
+= \int_0^{2\pi} a\cos^2 t / \sigma(a, b, t)\, dt$. An ellipse $E$ is a
+\emph{least-perimeter enclosing ellipse} of $v$ (\leandecl{Least}{112}) if $E$
+encloses $v$ and $P(E.a, E.b) \le P(F.a, F.b)$ for every ellipse $F$ enclosing
+$v$, with the analogous definition (\leandecl{LeastForSet}{131}) for a set $K$.
+
+\begin{definition}[Five-moment contact certificate, \leandecl{Certificate}{116}]
+\label{def:cert}
+Given a triangle $v$ and an ellipse $E = (c, \theta, a, b)$, write
+$y_i = \coord_E(v_i) \in \R^2$ for $i \in \{0, 1, 2\}$. A \emph{contact
+certificate} for $(v, E)$ is a triple $\mu = (\mu_0, \mu_1, \mu_2) \in \R^3$
+satisfying
+\begin{gather}
+  \mu_i \ge 0 \quad \text{and} \quad \mu_i\bigl(\|y_i\|_2^2 - 1\bigr) = 0
+    \qquad (i = 0, 1, 2), \label{eq:cert-slack} \\
+  \sum_{i=0}^2 \mu_i y_{i,1} = 0, \qquad
+  \sum_{i=0}^2 \mu_i y_{i,2} = 0, \qquad
+  \sum_{i=0}^2 \mu_i y_{i,1} y_{i,2} = 0, \label{eq:cert-zero} \\
+  \sum_{i=0}^2 \mu_i y_{i,1}^2 = a\,S(a, b), \qquad
+  \sum_{i=0}^2 \mu_i y_{i,2}^2 = b\,S(b, a). \label{eq:cert-diag}
+\end{gather}
+\end{definition}
+
+\begin{theorem}[Existence, uniqueness, certificate, and three-vertex contact]
+\label{thm:main}
+Let $v = (v_0, v_1, v_2)$ be a noncollinear triangle in $\R^2$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item There exists a least-perimeter enclosing ellipse $E$ of $v$, and every
+  least-perimeter enclosing ellipse $F$ of $v$ satisfies $\reg(F) = \reg(E)$;
+  in particular $F.c = E.c$ and $\{F.a, F.b\} = \{E.a, E.b\}$.
+\item An ellipse $E$ (whether eccentric or circular) is a least-perimeter
+  enclosing ellipse of $v$ if and only if $E$ encloses $v$ and $(v, E)$ admits
+  a contact certificate \eqref{eq:cert-slack}--\eqref{eq:cert-diag}.
+\item For every least-perimeter enclosing ellipse $E = (c, \theta, a, b)$ of
+  $v$, all three vertices lie on the boundary of $E$, namely
+  $\|\coord_E(v_i)\|_2^2 = 1$ for $i \in \{0, 1, 2\}$, and there exists a
+  unique triple $\mu = (\mu_0, \mu_1, \mu_2)$ satisfying
+  \eqref{eq:cert-zero}--\eqref{eq:cert-diag}, with $\mu_i > 0$ for each $i$ and
+  $\mu_0 + \mu_1 + \mu_2 = P(a, b)$.
+\item More generally, for every bounded set $K \subseteq \R^2$ containing three
+  noncollinear points, a least-perimeter enclosing ellipse $E$ exists, its
+  filled region is unique, and $E$ is optimal for $K$ if and only if
+  $K \subseteq \reg(E)$ and there exist $m \le 5$, points
+  $p_0, \dots, p_{m-1} \in \overline{K}$ with $\|\coord_E(p_j)\|_2^2 = 1$, and
+  weights $\mu_0, \dots, \mu_{m-1} > 0$ satisfying
+  \eqref{eq:cert-zero}--\eqref{eq:cert-diag} with $y_j = \coord_E(p_j)$
+  \textup{(}\leandecl{SetCertificate}{135}\textup{)}.
+\end{enumerate}
+Formalized as \leandecl{mathoverflow\_429112}{4825},
+\leandecl{certificate\_weights\_unique\_pos\_and\_sum}{4849}, and
+\leandecl{least\_perimeter\_ellipse\_for\_set}{4902}.
+\end{theorem}
+
+The contrast with smallest enclosing circles is transparent in matrix form.
+Minimizing circle radius imposes $a = b$ and sees only the trace
+$\sum_i \mu_i \|y_i\|_2^2 = 2\pi a$, which two antipodal vertices $y_0 = -y_1$
+with $\mu_2 = 0$ satisfy whenever $v$ is right or obtuse. Independent variations
+of both semiaxes and the axis orientation enforce the full $2 \times 2$
+identity $\sum_{i=0}^2 \mu_i y_i y_i^\rmT = \diag(a\,S(a, b),\, b\,S(b, a))$,
+whose determinant $a\,S(a, b)\,b\,S(b, a)$ is strictly positive. If some
+$\mu_k$ vanished, then $\mu_i y_i + \mu_j y_j = 0$ would make $y_i$ and $y_j$
+linearly dependent and drop the matrix rank to at most $1$. Even a strongly
+obtuse triangle therefore retains its obtuse vertex on the boundary with a
+small positive contact weight.
+
+To invert \eqref{eq:cert-zero}--\eqref{eq:cert-diag}, define the
+\emph{elliptic virial ratio} (\leandecl{virialRatio}{148}) by
+\begin{equation}\label{eq:def-rho}
+  \rho(r) = \frac{r\,S(r, 1)}{S(1, r)} \qquad (r > 0).
+\end{equation}
+In terms of Legendre's complete elliptic integrals
+$K(k) = \int_0^{\pi/2} (1 - k^2\sin^2\varphi)^{-1/2}\, d\varphi$ and
+$E(k) = \int_0^{\pi/2} (1 - k^2\sin^2\varphi)^{1/2}\, d\varphi$ with modulus
+$k = \sqrt{1 - r^{-2}}$ for $r > 1$, one has $P(r, 1) = 4 r E(k)$,
+$S(r, 1) = 4 k^{-2}(E(k) - r^{-2} K(k))$,
+$r\,S(1, r) = 4 k^{-2}(K(k) - E(k))$, and hence
+$\rho(r) = (E(k) - (1 - k^2) K(k))/(K(k) - E(k))$. All properties needed below
+are proved directly from \eqref{eq:def-P}--\eqref{eq:def-S}.
+
+\begin{theorem}[Calculus of $P, S$, virial bijection, and acute circle moduli]
+\label{thm:virial}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For all $a, b > 0$, $P(a, b) = P(b, a)$,
+  $P(\lambda a, \lambda b) = \lambda P(a, b)$ for $\lambda \ge 0$,
+  $S(\lambda a, \lambda b) = S(a, b)$ for $\lambda > 0$, $P(r, r) = 2\pi r$,
+  $S(r, r) = \pi$, $\partial_a P(a, b) = S(a, b)$,
+  $\partial_b P(a, b) = S(b, a)$, $a\,S(a, b) + b\,S(b, a) = P(a, b)$,
+  $0 < S(a, b) < 4$, and $4\max(a, b) < P(a, b) \le 4(a + b)$
+  \textup{(}\leandecl{perimeter\_and\_axisSlope\_calculus}{1114}\textup{)}.
+\item The map $\rho : (0, \infty) \to (0, \infty)$ is a continuous strictly
+  increasing bijection satisfying $\rho(1) = 1$, $\rho(r^{-1}) = \rho(r)^{-1}$
+  for $r > 0$, $r < \rho(r) < r^2$ for $r > 1$, and
+  \begin{equation}\label{eq:rho-asymp}
+    \lim_{r \to \infty} \bigl(r\,S(1, r) - 4(\log(4 r) - 1)\bigr) = 0, \quad
+    \lim_{r \to \infty} \frac{\rho(r)\,(\log(4 r) - 1)}{r^2} = 1, \quad
+    \lim_{r \to \infty} \frac{\rho(r)\,\log r}{r^2} = 1
+  \end{equation}
+  \textup{(}\leandecl{virialRatio\_bijection\_and\_asymptotics}{1855}\textup{)}.
+\item For every noncollinear triangle $v$ and least-perimeter enclosing ellipse
+  $E = (c, \theta, a, b)$ with certificate $\mu$, the contact triple
+  $y_i = \coord_E(v_i)$ forms a strictly acute triangle inscribed in $\Sph$
+  with $(\sum_i \mu_i y_{i,1}^2)/(\sum_i \mu_i y_{i,2}^2) = \rho(a/b)$.
+  Conversely, for every noncollinear triple $y_0, y_1, y_2 \in \Sph$ and
+  weights $w_0, w_1, w_2 > 0$ with $\sum_i w_i y_i = 0$ and
+  $\sum_i w_i y_{i,1} y_{i,2} = 0$, the moments $M_1 = \sum_i w_i y_{i,1}^2$
+  and $M_2 = \sum_i w_i y_{i,2}^2$ are strictly positive and
+  $r = \rho^{-1}(M_1/M_2)$ is the unique $r > 0$ for which every
+  $E = (c, \theta, b r, b)$ with $b > 0$ is optimal for the noncollinear
+  triangle $v_i = c + R_\theta^\rmT(b r y_{i,1}, b y_{i,2})$
+  \textup{(}\leandecl{acute\_angle\_moduli\_parametrization}{5122}\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+Specializing Theorem~\ref{thm:virial} at the fixed point $\rho(1) = 1$
+separates the least-perimeter enclosing ellipse from the Steiner circumellipse
+(\leandecl{IsSteinerCircumellipse}{164}) and centroid (\leandecl{centroid}{160})
+on every non-equilateral triangle (\leandecl{IsEquilateral}{154}).
+
+\begin{theorem}[Four-way equilateral rigidity,
+  \leandecl{steiner\_centroid\_circle\_equilateral\_iff}{5702}]
+\label{thm:rigidity}
+Let $v$ be a noncollinear triangle in $\R^2$ and let $E$ be a least-perimeter
+enclosing ellipse of $v$. The following four assertions are equivalent:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item $E$ is a Steiner circumellipse of $v$, meaning
+  $E.a \cdot E.b \le F.a \cdot F.b$ for every ellipse $F$ enclosing $v$;
+\item $E.c = \frac{1}{3}(v_0 + v_1 + v_2)$ is the centroid of $v$;
+\item $E.a = E.b$, that is, $E$ is a circle;
+\item $v$ is equilateral, that is,
+  $\|v_0 - v_1\|_2 = \|v_1 - v_2\|_2 = \|v_2 - v_0\|_2 > 0$.
+\end{enumerate}
+\end{theorem}
+
+For the symmetric isosceles triangle (\leandecl{isoscelesTriangle}{168})
+with vertices $T_{\varepsilon, h} = ((-\varepsilon, 0), (\varepsilon, 0), (0, h))$,
+Theorem~\ref{thm:virial} yields a single scalar equation and yields the
+exact logarithmic scaling governing Note 1 in \cite{Nandakumar2022}.
+
+\begin{theorem}[Isosceles reduction and thin-triangle asymptotics,
+  \leandecl{thin\_isosceles\_asymptotics}{6163}]
+\label{thm:iso}
+Fix $h > 0$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every $\varepsilon > 0$, $T_{\varepsilon, h}$ is noncollinear and the
+  scalar balance equation
+  \begin{equation}\label{eq:iso-balance}
+    \rho\Bigl(\frac{h}{\varepsilon}\, u\Bigr) = \frac{1 - u^2}{2 u^2}
+  \end{equation}
+  has a unique root $u = u(\varepsilon) \in (0, 1)$. The axis-aligned ellipse
+  $E_\varepsilon = \bigl((0, c_y(\varepsilon)),\, 0,\, a(\varepsilon),\, b(\varepsilon)\bigr)$ with
+  \begin{equation}\label{eq:iso-params}
+    c_y(\varepsilon) = \frac{h(1 - u^2)}{2}, \qquad
+    a(\varepsilon) = \frac{\varepsilon(1 + u^2)}{2 u}, \qquad
+    b(\varepsilon) = \frac{h(1 + u^2)}{2}
+  \end{equation}
+  is the unique (up to filled-region reparametrization) least-perimeter
+  enclosing ellipse of $T_{\varepsilon, h}$.
+\item The center ordinate satisfies $h/3 < c_y(\varepsilon) < h/2$ for
+  $0 < \varepsilon < h/\sqrt{3}$, $c_y(\varepsilon) = h/3$ for
+  $\varepsilon = h/\sqrt{3}$, and $0 < c_y(\varepsilon) < h/3$ for
+  $\varepsilon > h/\sqrt{3}$.
+\item Writing $\Pout(T_{\varepsilon, h}) = P(a(\varepsilon), b(\varepsilon))$
+  and $m(\varepsilon) = \min(a(\varepsilon), b(\varepsilon))$, one has
+  \begin{align}
+    \lim_{\varepsilon \downarrow 0}
+      \frac{h/2 - c_y(\varepsilon)}{\varepsilon\sqrt{\log(h/\varepsilon)}}
+      &= \frac{1}{4},
+    &
+    \lim_{\varepsilon \downarrow 0} c_y(\varepsilon) &= \frac{h}{2},
+    \label{eq:iso-cy} \\
+    \lim_{\varepsilon \downarrow 0}
+      \frac{\Pout(T_{\varepsilon, h}) - 2 h}{\varepsilon\sqrt{\log(h/\varepsilon)}}
+      &= 2,
+    &
+    \lim_{\varepsilon \downarrow 0}
+      \frac{m(\varepsilon)^4 \log(h/\varepsilon)}{(h \varepsilon)^2}
+      &= \frac{1}{4}.
+    \label{eq:iso-per}
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+The perimeter excess
+$\Pout(T_{\varepsilon, h}) - 2 h \sim 2\varepsilon\sqrt{\log(h/\varepsilon)}$
+splits into two asymptotically equal terms:
+$4 b(\varepsilon) - 2 h = 2 h u(\varepsilon)^2 \sim
+\varepsilon\sqrt{\log(h/\varepsilon)}$ from the vertical major-axis overhang
+beyond $[0, h]$, and
+$P(a(\varepsilon), b(\varepsilon)) - 4 b(\varepsilon) \sim
+\varepsilon\sqrt{\log(h/\varepsilon)}$ from transverse elliptic curvature.
+Meanwhile the minor semiaxis
+$m(\varepsilon) \sim 2^{-1/2}\sqrt{h\varepsilon}\,(\log(h/\varepsilon))^{-1/4}$
+remains asymptotically much larger than the base half-width $\varepsilon$ and
+smaller than $\sqrt{h\varepsilon}$ by $(\log(h/\varepsilon))^{-1/4}$.
+
+To state our answer to ``A further question'' in \cite{Nandakumar2022}, define
+$\conv(v) = \{\sum_{i=0}^2 w_i v_i : w_i \ge 0,\; \sum_i w_i = 1\}$
+(\leandecl{triangleHull}{174}), write
+$\smax(v) = \max\{\|v_0 - v_1\|_2, \|v_1 - v_2\|_2, \|v_2 - v_0\|_2\}$
+(\leandecl{maxSide}{182}, using \leandecl{euclidDist}{151}), say $E$ is
+\emph{inscribed} in $v$ (\leandecl{Inscribed}{179}) when
+$\reg(E) \subseteq \conv(v)$, and set (\leandecl{minEnclosingPerimeter}{186},
+\leandecl{supInscribedPerimeter}{190}, \leandecl{perimeterRatio}{194})
+\begin{equation}\label{eq:def-ratio}
+\begin{aligned}
+  \Pout(v) &= \inf\{P(E.a, E.b) : E \text{ encloses } v\}, \\
+  \Pin(v) &= \sup\{P(E.a, E.b) : \reg(E) \subseteq \conv(v)\},
+  \qquad \cR(v) = \frac{\Pout(v)}{\Pin(v)}.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Unattained inscribed supremum and sharp ratio range]
+\label{thm:ratio}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every noncollinear triangle $v$, there exist nondegenerate inscribed
+  ellipses, every nondegenerate ellipse $E$ with $\reg(E) \subseteq \conv(v)$
+  satisfies $P(E.a, E.b) < 2\smax(v)$, and $\Pin(v) = 2\smax(v)$
+  \textup{(}\leandecl{inscribed\_perimeter\_sup\_and\_unattained}{6958}\textup{)}.
+\item Every noncollinear triangle $v$ satisfies $1 < \cR(v) \le \pi/\sqrt{3}$,
+  with $\cR(v) = \pi/\sqrt{3}$ if and only if $v$ is equilateral. In
+  particular, $\cR(v)$ is nonconstant across noncollinear triangles.
+\item As $v$ ranges over all noncollinear triangles in $\R^2$, the exact image
+  of $\cR$ is the half-open interval $(1, \pi/\sqrt{3}]$. Parts \textup{(2)}
+  and \textup{(3)} are formalized in
+  \leandecl{perimeterRatio\_range\_and\_equilateral\_rigidity}{7754}.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}\label{rem:alt-inner}
+Even on an equilateral triangle of unit side length, the incircle (which
+coincides with the Steiner inellipse) has perimeter
+$\pi/\sqrt{3} \approx 1.813799 < 2 = \Pin(v)$: maximizing perimeter over
+inscribed ellipses drives a needle family toward a doubly covered longest side,
+combining with $\Pout(v) = 2\pi/\sqrt{3}$ to give the sharp upper bound
+$\cR(v) = \pi/\sqrt{3}$. Replacing $\Pin(v)$ by the perimeter of the Steiner
+inellipse or of the incircle also yields a nonconstant ratio: both equal $2$ on
+equilateral triangles, whereas the ratio to the Steiner inellipse perimeter
+converges to $4/(4/\sqrt{3}) = \sqrt{3}$ along the flattened obtuse family
+$T_{1, \delta}$ as $\delta \downarrow 0$ (whose Steiner inellipse has semiaxes
+$1/\sqrt{3}$ and $\delta/3$) and to $2/(4/3) = 3/2$ along $T_{\varepsilon, 1}$
+as $\varepsilon \downarrow 0$ (whose Steiner inellipse has semiaxes
+$\varepsilon/\sqrt{3}$ and $1/3$), while the ratio to the incircle perimeter
+diverges to $+\infty$ in both limits.
+\end{remark}
+
+\section{Analytic Calculus of the Perimeter and Elliptic Virial Ratio}
+\label{sec:calculus}
+
+\subsection{Differentiation, homogeneity, and bounds for $P$ and $S$}
+\label{subsec:PS}
+
+We begin by deriving Theorem~\ref{thm:virial}(1) directly from
+\eqref{eq:def-P}--\eqref{eq:def-S}.
+
+\begin{lemma}[Basic identities and derivatives of $P$ and $S$]
+\label{lem:PS-basic}
+For all $a, b \in \R$,
+$P(a, b) = P(b, a) = 4 \int_0^{\pi/2} \sigma(a, b, t)\, dt
+= \int_0^{2\pi} \sigma(a, b, t)\, dt$, and
+$P(\lambda a, \lambda b) = \lambda P(a, b)$ for every $\lambda \ge 0$. For all
+$a, b > 0$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item $S(a, b) = 4 \int_0^{\pi/2} a\cos^2 t / \sigma(a, b, t)\, dt
+  = \int_0^{2\pi} a\cos^2 t / \sigma(a, b, t)\, dt$, and
+  $S(\lambda a, \lambda b) = S(a, b)$ for all $\lambda > 0$.
+\item $P(r, r) = 2\pi r$ and $S(r, r) = \pi$ for every $r > 0$.
+\item Euler identity \textup{(}\leandecl{euler\_perimeter}{467}\textup{)}:
+  $a\,S(a, b) + b\,S(b, a) = P(a, b)$.
+\item Sharp bounds: $0 < S(a, b) < 4$ and $4\max(a, b) < P(a, b) \le 4(a + b)$.
+\item Global partial derivatives $\partial_a P(a, b) = S(a, b)$ and
+  $\partial_b P(a, b) = S(b, a)$
+  \textup{(}\leandecl{hasDerivAt\_perimeter\_fst}{685} and
+  \leandecl{hasDerivAt\_perimeter\_snd}{818}\textup{)}, with $P$
+  continuous on $\R^2$ and $S$ continuous on $(0, \infty)^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\sigma(b, a, \pi/2 - t) = \sigma(a, b, t)$,
+$\sigma(a, b, t + \pi/2) = \sigma(b, a, t)$, and
+$\sigma(a, b, t + \pi) = \sigma(a, b, t)$, splitting $[0, 2\pi]$ into four
+quarter turns gives the integral identities for $P$ and $S$, symmetry
+$P(a, b) = P(b, a)$, and both homogeneity laws. When $a = b = r > 0$,
+$\sigma(r, r, t) = r$, so $P(r, r) = 2\pi r$ and
+$S(r, r) = 4 \int_0^{\pi/2} \cos^2 t\, dt = \pi$. Adding $a\,S(a, b)$ and
+$b\,S(b, a)$ after sending $t \mapsto \pi/2 - t$ in $S(b, a)$ gives
+\[
+  a\,S(a, b) + b\,S(b, a)
+  = 4 \int_0^{\pi/2} \frac{a^2 \cos^2 t + b^2 \sin^2 t}{\sigma(a, b, t)}\, dt
+  = 4 \int_0^{\pi/2} \sigma(a, b, t)\, dt = P(a, b).
+\]
+
+For (4), $\sigma(a, b, t) \ge \min(a, b) > 0$ holds for all $t \in \R$. The
+continuous integrand $a\cos^2 t / \sigma(a, b, t)$ is nonnegative on
+$[0, \pi/2]$ and equals $1$ at $t = 0$, giving $S(a, b) > 0$. On $[0, \pi/2]$
+we also have $a\cos t \le \sigma(a, b, t)$, with strict inequality at
+$t = \pi/4$ since $b\sin(\pi/4) > 0$; thus $a\cos^2 t / \sigma(a, b, t) \le
+\cos t$ with strict inequality at $\pi/4$, and integrating yields
+$S(a, b) < 4 \int_0^{\pi/2} \cos t\, dt = 4$. Likewise
+$\sigma(a, b, t) - a\cos t \ge 0$ on $[0, \pi/2]$ and equals $b > 0$ at
+$t = \pi/2$, so $P(a, b) > 4 a$, and by symmetry $P(a, b) > 4\max(a, b)$.
+Conversely $\sigma(a, b, t) \le a\cos t + b\sin t$ on $[0, \pi/2]$ integrates
+to $P(a, b) \le 4(a + b)$.
+
+For (5), every $u, v > 0$ satisfies the algebraic identity
+\begin{equation}\label{eq:sqrt-rem}
+  \sqrt{v} - \sqrt{u} - \frac{v - u}{2\sqrt{u}}
+  = -\frac{(v - u)^2}{2\sqrt{u}\,(\sqrt{v} + \sqrt{u})^2}.
+\end{equation}
+Given $a, b > 0$ and $|h| < a/2$, put $x = a + h > a/2$, $m = \min(a/2, b) > 0$,
+$u(t) = a^2\cos^2 t + b^2\sin^2 t \ge m^2$, and
+$v(t) = x^2\cos^2 t + b^2\sin^2 t \ge m^2$. Using
+$v(t) - u(t) = (2 a h + h^2)\cos^2 t$ in \eqref{eq:sqrt-rem} yields
+\[
+  \biggl|\sigma(x, b, t) - \sigma(a, b, t)
+    - h\,\frac{a\cos^2 t}{\sigma(a, b, t)}\biggr|
+  \le \biggl(\frac{(5 a / 2)^2}{2 m^3} + \frac{1}{2 m}\biggr) h^2
+\]
+uniformly in $t \in \R$. Integrating over $[0, \pi/2]$ gives
+$|P(a + h, b) - P(a, b) - h\,S(a, b)| = O(h^2)$, proving
+$\partial_a P(a, b) = S(a, b)$ and, by symmetry,
+$\partial_b P(a, b) = S(b, a)$. Local Lipschitz continuity of $P$ on $\R^2$ and
+of $S$ on $(0, \infty)^2$ follows from
+$|\sigma(a', b', t) - \sigma(a, b, t)| \le \sqrt{(a' - a)^2 + (b' - b)^2}$ and
+$\sigma \ge m$.
+\end{proof}
+
+\subsection{Global bijection and power bounds for $\rho$}
+\label{subsec:rho-bij}
+
+\begin{lemma}[Strict monotonicity, bijection, and power bounds,
+  \leandecl{strictMonoOn\_axisSlope\_fst}{1042},
+  \leandecl{strictMonoOn\_virialRatio}{1169}]
+\label{lem:rho-bij}
+For all $a, b > 0$, $x \mapsto S(x, b)$ is strictly increasing and
+$y \mapsto S(a, y)$ is strictly decreasing on $(0, \infty)$. Hence
+$\rho(r) = r\,S(r, 1)/S(1, r)$ is continuous and strictly increasing on
+$(0, \infty)$, obeys $\rho(1) = 1$, $\rho(r^{-1}) = \rho(r)^{-1}$ for $r > 0$,
+and $r < \rho(r) < r^2$ for $r > 1$, and maps $(0, \infty)$ bijectively onto
+$(0, \infty)$.
+\end{lemma}
+
+\begin{proof}
+For $0 < a_1 < a_2$ and $t \in [0, \pi/2)$,
+\[
+  \frac{a_1}{\sigma(a_1, b, t)}
+  = \frac{1}{\sqrt{\cos^2 t + (b/a_1)^2\sin^2 t}}
+  \le \frac{1}{\sqrt{\cos^2 t + (b/a_2)^2\sin^2 t}}
+  = \frac{a_2}{\sigma(a_2, b, t)},
+\]
+strictly at $t = \pi/4$; multiplying by $\cos^2 t$ and integrating gives
+$S(a_1, b) < S(a_2, b)$. For $0 < b_1 < b_2$,
+$\sigma(a, b_1, t) \le \sigma(a, b_2, t)$ strictly at $t = \pi/4$, whence
+$S(a, b_2) < S(a, b_1)$. Thus $0 < r_1 < r_2$ implies
+$0 < S(r_1, 1) < S(r_2, 1)$ and $0 < S(1, r_2) < S(1, r_1)$, so
+$\rho(r_1) < \rho(r_2)$. Continuity of $\rho$ follows from
+Lemma~\ref{lem:PS-basic}(4)--(5), $\rho(1) = 1$ is immediate, and
+$0$-homogeneity gives $S(r^{-1}, 1) = S(1, r)$ and $S(1, r^{-1}) = S(r, 1)$, so
+$\rho(r^{-1}) = \rho(r)^{-1}$.
+
+Let $r > 1$. Since $S(r, 1) > S(1, 1) = \pi > S(1, r) > 0$, we have
+$\rho(r) > r$. The upper bound $\rho(r) < r^2$ is equivalent to
+$S(r, 1) < r\,S(1, r)$. Using
+$S(1, r) = 4 \int_0^{\pi/2} \sin^2 t / \sigma(r, 1, t)\, dt$ and folding
+$[\pi/4, \pi/2]$ onto $[0, \pi/4]$ via $t \mapsto \pi/2 - t$, we obtain
+\[
+  r\,S(1, r) - S(r, 1)
+  = 4 r \int_0^{\pi/2} \frac{\sin^2 t - \cos^2 t}{\sigma(r, 1, t)}\, dt
+  = 4 r \int_0^{\pi/4} (\cos^2 t - \sin^2 t)
+    \biggl(\frac{1}{\sigma(1, r, t)} - \frac{1}{\sigma(r, 1, t)}\biggr) dt.
+\]
+On $[0, \pi/4)$, $\cos^2 t - \sin^2 t > 0$ and
+$\sigma(r, 1, t)^2 - \sigma(1, r, t)^2 = (r^2 - 1)(\cos^2 t - \sin^2 t) > 0$;
+the continuous integrand is nonnegative and equals $1 - r^{-1} > 0$ at $t = 0$,
+so $r\,S(1, r) > S(r, 1)$ and $\rho(r) < r^2$. Finally, for any $y > 0$, setting
+$r_- = \min(1/2, y/2) < 1$ and $r_+ = \max(2, y + 1) > 1$ yields
+$\rho(r_-) = \rho(r_-^{-1})^{-1} < r_- \le y < r_+ < \rho(r_+)$, so the
+intermediate value theorem establishes surjectivity.
+\end{proof}
+
+\subsection{High-eccentricity logarithmic expansions}\label{subsec:log-asymp}
+
+\begin{lemma}[High-aspect-ratio asymptotics,
+  \leandecl{axisSlope\_minor\_log\_approx}{1531},
+  \leandecl{tendsto\_virialRatio\_log}{1822},
+  \leandecl{tendsto\_perimeter\_defect\_log}{5926}]
+\label{lem:log-asymp}
+For every $r \ge 2$,
+\begin{equation}\label{eq:minor-log}
+  \bigl|r\,S(1, r) - 4\bigl(\log(4 r) - 1\bigr)\bigr|
+  \le \frac{40\bigl(\log(4 r) + 1\bigr)}{r^2}.
+\end{equation}
+Consequently, as $r \to \infty$, one has
+$r\,S(1, r) - 4(\log(4 r) - 1) \to 0$, $S(r, 1) \to 4$,
+$\rho(r)(\log(4 r) - 1)/r^2 \to 1$, $\rho(r)\log r / r^2 \to 1$, and
+$r\,(P(r, 1) - 4 r)/\log r \to 2$.
+\end{lemma}
+
+\begin{proof}
+Fix $r \ge 2$ and put $\delta = (r^2 - 1)^{-1/2} > 0$, so
+$\delta^2 = (r^2 - 1)^{-1} \le 2 r^{-2}$. On $[0, \pi/2]$,
+$\sigma(r, 1, t) = \sqrt{r^2 - 1}\,\sqrt{\cos^2 t + \delta^2}$ and
+$\sin t = \sqrt{1 - \cos^2 t}$. Substituting $u = \cos t$ gives
+\[
+  r\,S(1, r)
+  = \frac{4 r}{\sqrt{r^2 - 1}}
+    \int_0^1 \frac{\sqrt{1 - u^2}}{\sqrt{u^2 + \delta^2}}\, du
+  = \frac{4 r}{\sqrt{r^2 - 1}}\,(I_1 - I_2),
+\]
+where $I_1 = \int_0^1 (u^2 + \delta^2)^{-1/2}\, du$ and
+$I_2 = \int_0^1 (1 - \sqrt{1 - u^2})(u^2 + \delta^2)^{-1/2}\, du$.
+Differentiating $F(u) = \log(u + \sqrt{u^2 + \delta^2})$ gives
+\[
+  I_1 = \log\biggl(\frac{1 + \sqrt{1 + \delta^2}}{\delta}\biggr)
+  = \log\bigl(r + \sqrt{r^2 - 1}\bigr),
+\]
+whence $0 \le I_1 \le \log(4 r)$ and
+$0 \le \log(2 r) - I_1 = \log(1 + (r + \sqrt{r^2 - 1})^{-2}) \le r^{-2}$.
+For $I_2$, compare against $J_2 = \int_0^1 u/(1 + \sqrt{1 - u^2})\, du$:
+differentiating $G(u) = \log(1 + \sqrt{1 - u^2}) - \sqrt{1 - u^2}$ on $[0, b]$
+for $0 < b < 1$ and letting $b \uparrow 1$ yields $J_2 = 1 - \log 2$.
+Rationalizing $1 - \sqrt{1 - u^2} = u^2/(1 + \sqrt{1 - u^2})$ and
+$\sqrt{u^2 + \delta^2} - u = \delta^2/(\sqrt{u^2 + \delta^2} + u)$ gives, for
+every $u \in [0, 1]$,
+\[
+  0 \le \frac{u}{1 + \sqrt{1 - u^2}}
+      - \frac{1 - \sqrt{1 - u^2}}{\sqrt{u^2 + \delta^2}}
+    = \frac{\delta^2}{\sqrt{u^2 + \delta^2}} \cdot
+      \frac{u}{(1 + \sqrt{1 - u^2})(\sqrt{u^2 + \delta^2} + u)}
+    \le \frac{\delta^2}{\sqrt{u^2 + \delta^2}},
+\]
+so $0 \le J_2 - I_2 \le \delta^2 I_1 \le 2\log(4 r)/r^2$. Since
+$\log(2 r) - (1 - \log 2) = \log(4 r) - 1$, we obtain
+$|(I_1 - I_2) - (\log(4 r) - 1)| \le (2\log(4 r) + 1)/r^2$. Combining this with
+$0 \le r/\sqrt{r^2 - 1} - 1 \le 2 r^{-2}$ and $r/\sqrt{r^2 - 1} \le 2$ for
+$r \ge 2$ proves \eqref{eq:minor-log}.
+
+Because $\log r = 2\log\sqrt{r} \le 2\sqrt{r}$ for $r \ge 1$, the right-hand
+side of \eqref{eq:minor-log} vanishes as $r \to \infty$
+(\leandecl{tendsto\_log4r\_div\_r2}{1753}), yielding
+$r\,S(1, r) - 4(\log(4 r) - 1) \to 0$
+(\leandecl{tendsto\_axisSlope\_minor\_log}{1769}). By
+Lemma~\ref{lem:PS-basic}(3)--(4),
+$0 < 4 - S(r, 1) < S(1, r)/r \le 14(\log(4 r) + 1)/r^2$ for $r \ge 2$, so
+$S(r, 1) \to 4$, and substituting both limits into
+$\rho(r) = r^2 S(r, 1)/(r\,S(1, r))$ yields the two $\rho$-limits in
+\eqref{eq:rho-asymp}.
+
+Finally, rationalizing
+$\sigma(r, 1, t) - r\cos t = \sin^2 t / (\sigma(r, 1, t) + r\cos t)$ gives
+\[
+  P(r, 1) - 4 r
+  = 4 \int_0^{\pi/2} \frac{\sin^2 t}{\sigma(r, 1, t) + r\cos t}\, dt
+  \ge 4 \int_0^{\pi/2} \frac{\sin^2 t}{2\,\sigma(r, 1, t)}\, dt
+  = \frac{1}{2}\, S(1, r),
+\]
+while for $r \ge 2$ the excess over $\frac{1}{2} S(1, r)$ equals
+\[
+  4 \int_0^{\pi/2}
+    \frac{\sin^4 t}{2\,\sigma(r, 1, t)(\sigma(r, 1, t) + r\cos t)^2}\, dt
+  \le 2 \int_0^{\pi/2} \frac{\sin t}{\sigma(r, 1, t)^3}\, dt
+  = \frac{2}{(r^2 - 1)^{3/2}} \int_0^1 \frac{du}{(u^2 + \delta^2)^{3/2}}.
+\]
+Since $\frac{d}{du}(u/(\delta^2\sqrt{u^2 + \delta^2})) = (u^2 + \delta^2)^{-3/2}$
+and $\sqrt{1 + \delta^2} = r/\sqrt{r^2 - 1}$, the upper bound simplifies to
+$2/r$. Thus $\frac{1}{2} r\,S(1, r) \le r(P(r, 1) - 4 r) \le
+\frac{1}{2} r\,S(1, r) + 2$, whence $r(P(r, 1) - 4 r)/\log r \to 2$.
+\end{proof}
+
+\section{Inverse Positive-Definite Convexity and Proof of Theorem~\ref{thm:main}}
+\label{sec:convex}
+
+\subsection{Inverse shape-operator form and strict convexity}
+\label{subsec:spd}
+
+The direct tuple $(c, \theta, a, b)$ is neither convex nor injective, and the
+ordered eigenvalues of a symmetric matrix are not differentiable where $a = b$.
+Let $\Sym$ be the three-dimensional space of real symmetric $2 \times 2$
+matrices and $\SPD = \{A \in \Sym : \lmin(A) > 0\}$ the open cone of symmetric
+positive-definite matrices, where
+\[
+  \lmin(A) = \frac{\tr(A) - \sqrt{(A_{11} - A_{22})^2 + 4 A_{12}^2}}{2}
+  \le \frac{\tr(A) + \sqrt{(A_{11} - A_{22})^2 + 4 A_{12}^2}}{2}
+  = \lmax(A).
+\]
+Attach to each ellipse $E = (c, \theta, a, b)$ the pair
+$(A_E, q_E) \in \SPD \times \R^2$ given by
+$A_E = R_\theta^\rmT D_{a,b} R_\theta$ and $q_E = A_E c$. Then
+$\coord_E(p) = R_\theta(A_E p - q_E)$, so
+\begin{equation}\label{eq:spd-region}
+  \reg(E) = \bigl\{p \in \R^2 : \|A_E p - q_E\|_2^2 \le 1\bigr\},
+\end{equation}
+$\lmin(A_E) = (\max(a, b))^{-1}$, $\lmax(A_E) = (\min(a, b))^{-1}$, and
+\begin{equation}\label{eq:def-opPerim}
+  \cP(A) = P\bigl(\lmin(A)^{-1},\, \lmax(A)^{-1}\bigr)
+  \qquad (A \in \SPD)
+\end{equation}
+satisfies $\cP(A_E) = P(a, b)$ by symmetry of $P$. Conversely, diagonalizing
+any $A \in \SPD$ along an orthonormal eigenbasis
+$\{(\cos\theta, \sin\theta), (-\sin\theta, \cos\theta)\}$ realizes every
+$(A, q) \in \SPD \times \R^2$ as $(A_E, q_E)$ for
+$E = (A^{-1} q, \theta, \lmin(A)^{-1}, \lmax(A)^{-1})$.
+
+\begin{lemma}[Injectivity on filled regions,
+  \leandecl{spd\_param\_eq\_of\_region\_eq}{2359},
+  \leandecl{center\_and\_axes\_eq\_of\_region\_eq}{2548}]
+\label{lem:spd-inj}
+If $(A, q_A), (B, q_B) \in \SPD \times \R^2$ satisfy
+$\{p : \|A p - q_A\|_2^2 \le 1\} = \{p : \|B p - q_B\|_2^2 \le 1\}$, then
+$A = B$ and $q_A = q_B$. In particular, $\reg(F) = \reg(E)$ implies
+$F.c = E.c$ and $\{F.a, F.b\} = \{E.a, E.b\}$.
+\end{lemma}
+
+\begin{proof}
+For any $z \in \Sph$, let $r = \|A z\|_2 > 0$ and $c_A = A^{-1} q_A$. Since
+$c_A \pm r^{-1} z$ lie in the common region, the parallelogram law
+$2\|B c_A - q_B\|_2^2 + 2 r^{-2}\|B z\|_2^2 =
+\|B(c_A + r^{-1} z) - q_B\|_2^2 + \|B(c_A - r^{-1} z) - q_B\|_2^2 \le 2$ gives
+$\|B z\|_2^2 \le \|A z\|_2^2$, and by symmetry $\|A z\|_2^2 = \|B z\|_2^2$ on
+$\Sph$. Minimizing over $\Sph$ gives $\lmin(A) = \lmin(B)$, and any unit
+$\lmin(A)$-eigenvector $u$ of $A$ satisfies $\|B u\|_2^2 = \lmin(B)^2$, hence
+$B u = \lmin(B) u$. The orthogonal vector $u^\perp = (-u_2, u_1)$ is then a
+common unit $\lmax$-eigenvector with $\lmax(A) = \lmax(B)$, forcing $A = B$.
+Applying the parallelogram law to $c_A \pm A^{-1}(1, 0)$ in
+$\{p : \|A p - q_B\|_2^2 \le 1\}$ gives $2\|q_A - q_B\|_2^2 + 2 \le 2$, so
+$q_A = q_B$. Consequently $F.c = A_F^{-1} q_F = E.c$ and
+$\{F.a, F.b\} = \{\lmin(A_F)^{-1}, \lmax(A_F)^{-1}\} = \{E.a, E.b\}$.
+\end{proof}
+
+\begin{proposition}[Strict convexity of $\cP$,
+  \leandecl{opPerim\_strict\_convex}{2738}]
+\label{prop:strict-conv}
+For all distinct $A, B \in \SPD$ and every $s \in (0, 1)$,
+$(1 - s) A + s B \in \SPD$ and
+\begin{equation}\label{eq:op-sconv}
+  \cP\bigl((1 - s) A + s B\bigr)
+  < (1 - s)\,\cP(A) + s\,\cP(B).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $\Phi(x, y) = P(x^{-1}, y^{-1})$ on $(0, \infty)^2$. For $u, v > 0$ and
+$s \in (0, 1)$,
+\[
+  \bigl((1 - s) u + s v\bigr)\bigl((1 - s) u^{-1} + s v^{-1}\bigr) - 1
+  = \frac{s(1 - s)(u - v)^2}{u v} \ge 0
+\]
+gives strict convexity of $u \mapsto u^{-1}$. Writing
+$x_s = (1 - s) x_1 + s x_2$ and $y_s = (1 - s) y_1 + s y_2$ for
+$(x_1, y_1), (x_2, y_2) \in (0, \infty)^2$, monotonicity of $\sigma$ in each
+positive semiaxis and the Euclidean triangle inequality yield, for all
+$t \in [0, \pi/2]$,
+\begin{align*}
+  \sigma(x_s^{-1}, y_s^{-1}, t)
+  &\le \sigma\bigl((1 - s) x_1^{-1} + s x_2^{-1},\,
+                   (1 - s) y_1^{-1} + s y_2^{-1},\, t\bigr) \\
+  &\le (1 - s)\,\sigma(x_1^{-1}, y_1^{-1}, t)
+     + s\,\sigma(x_2^{-1}, y_2^{-1}, t),
+\end{align*}
+with strict first inequality at $t = \pi/4$ whenever $(x_1, y_1) \ne (x_2, y_2)$.
+Integrating over $[0, \pi/2]$ shows that $\Phi$ is symmetric and strictly
+convex on $(0, \infty)^2$.
+
+Let $A, B \in \SPD$ with $A \ne B$, let $s \in (0, 1)$, and set
+$C = (1 - s) A + s B$. Choosing a unit $\lmin(C)$-eigenvector $u$ of $C$ gives
+\begin{equation}\label{eq:rayleigh}
+  u_1 := \lmin(C) = \langle u, C u\rangle
+  = (1 - s)\langle u, A u\rangle + s\langle u, B u\rangle
+  \ge (1 - s)\lmin(A) + s\lmin(B) =: v_1 > 0,
+\end{equation}
+so $C \in \SPD$. Setting $u_2 = \lmax(C)$ and
+$v_2 = (1 - s)\lmax(A) + s\lmax(B)$, trace linearity $u_1 + u_2 = v_1 + v_2$
+implies $v_1 \le u_1 \le u_2 \le v_2$. If $v_1 < u_1$, then
+$\alpha = (u_1 - v_1)/(v_2 - v_1) \in (0, 1)$ satisfies
+$(u_1, u_2) = (1 - \alpha)(v_1, v_2) + \alpha(v_2, v_1)$, so symmetry and
+strict convexity of $\Phi$ give $\Phi(u_1, u_2) < \Phi(v_1, v_2)$; if
+$u_1 = v_1$, then $u_2 = v_2$ and $\Phi(u_1, u_2) = \Phi(v_1, v_2)$. Convexity
+of $\Phi$ further gives
+$\Phi(v_1, v_2) \le (1 - s)\cP(A) + s\,\cP(B)$, strictly unless
+$(\lmin(A), \lmax(A)) = (\lmin(B), \lmax(B))$. Equality in \eqref{eq:op-sconv}
+would force both identical spectra and equality in \eqref{eq:rayleigh}, making
+$\{u, u^\perp\}$ a common eigenbasis of $A$ and $B$ and yielding $A = B$.
+\end{proof}
+
+\subsection{Global $C^1$ directional derivatives across the circular locus}
+\label{subsec:dirderiv}
+
+Despite the conical singularity of $\lmin$ and $\lmax$ at scalar matrices,
+$\cP$ is differentiable everywhere on $\SPD$ (compare Lewis \cite{Lewis1996})
+via the eigenvalue-free representation (\leandecl{opPerim\_eq\_two\_pi\_integral}{2814})
+\begin{equation}\label{eq:op-int}
+  \cP(A) = \int_0^{2\pi} \bigl\|A^{-1}(\cos t, \sin t)\bigr\|_2\, dt
+  \qquad (A \in \SPD),
+\end{equation}
+obtained by rotating $t$ by an eigenangle of $A$.
+
+\begin{proposition}[Directional derivative and subgradient of $\cP$,
+  \leandecl{hasDerivAt\_opPerim}{3038},
+  \leandecl{opPerim\_subgradient\_le}{3400}]
+\label{prop:dirderiv}
+Let $E = (c, \theta, a, b)$ be any ellipse (with $a = b$ permitted), let
+$h_{11}, h_{12}, h_{22} \in \R$, and put
+\[
+  H = R_\theta^\rmT
+  \begin{pmatrix} h_{11} & h_{12} \\ h_{12} & h_{22} \end{pmatrix}
+  R_\theta \in \Sym.
+\]
+Then
+\begin{equation}\label{eq:op-deriv}
+  \left.\frac{d}{ds}\right|_{s=0} \cP(A_E + s H)
+  = -\bigl(h_{11}\, a^2 S(a, b) + h_{22}\, b^2 S(b, a)\bigr).
+\end{equation}
+Consequently, for every ellipse $F$, setting $H = A_F - A_E$ and
+$h_{11} = \langle e_1, H e_1\rangle$, $h_{22} = \langle e_2, H e_2\rangle$ with
+$e_1 = (\cos\theta, \sin\theta)$ and $e_2 = (-\sin\theta, \cos\theta)$, one has
+\begin{equation}\label{eq:op-subgrad}
+  -\bigl(h_{11}\, a^2 S(a, b) + h_{22}\, b^2 S(b, a)\bigr)
+  \le P(F.a, F.b) - P(a, b).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $|s|$ small, $A_s = A_E + s H = R_\theta^\rmT M_s R_\theta$ lies in $\SPD$,
+where $M_s = \bigl(\begin{smallmatrix} a^{-1} + s h_{11} & s h_{12} \\
+s h_{12} & b^{-1} + s h_{22} \end{smallmatrix}\bigr)$ has determinant
+$(a b)^{-1} d(s)$ with
+$d(s) = 1 + s(h_{11} a + h_{22} b) + s^2 a b(h_{11} h_{22} - h_{12}^2) \ge 5/8$.
+Shifting $t \mapsto t + \theta$ in \eqref{eq:op-int} and inverting $M_s$ gives
+\[
+  \cP(A_s) = \int_0^{2\pi}
+    \frac{\sqrt{f_0(t) + s f_1(t) + s^2 f_2(t)}}{d(s)}\, dt,
+\]
+with $f_0(t) = \sigma(a, b, t)^2 \ge \min(a, b)^2 > 0$,
+$f_1(t) = 2 a b\bigl(h_{22} a\cos^2 t + h_{11} b\sin^2 t
+- h_{12}(a + b)\cos t\sin t\bigr)$, and
+$f_2(t) = a^2 b^2\bigl((h_{22}\cos t - h_{12}\sin t)^2
++ (-h_{12}\cos t + h_{11}\sin t)^2\bigr)$. Applying \eqref{eq:sqrt-rem} and
+$d(s)^{-1} = 1 - s(h_{11} a + h_{22} b) + O(s^2)$ shows uniformly in
+$t \in \R$ that the integrand equals $\sigma(a, b, t) + s g_1(t) + O(s^2)$,
+where
+\[
+  g_1(t) = \frac{f_1(t)}{2\sigma(a, b, t)}
+    - (h_{11} a + h_{22} b)\sigma(a, b, t)
+  = \frac{-h_{11} a^3\cos^2 t - h_{22} b^3\sin^2 t
+          - h_{12} a b(a + b)\cos t\sin t}{\sigma(a, b, t)}.
+\]
+Integrating $g_1$ over $[0, 2\pi]$ yields $-h_{11} a^2 S(a, b)$ from the first
+term by Lemma~\ref{lem:PS-basic}(1), $-h_{22} b^2 S(b, a)$ from the second term
+via $t \mapsto t + \pi/2$, and $0$ from the cross term via $t \mapsto 2\pi - t$,
+giving \eqref{eq:op-deriv}. By Proposition~\ref{prop:strict-conv},
+$s^{-1}(\cP(A_E + s(A_F - A_E)) - \cP(A_E)) \le \cP(A_F) - \cP(A_E)$ for all
+$s \in (0, 1)$; letting $s \downarrow 0$ yields \eqref{eq:op-subgrad}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}\label{subsec:proof-main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $K \subseteq \R^2$ be bounded and contain a noncollinear triangle $v$.
+
+\smallskip
+\noindent\emph{Step 1: Existence and filled-region uniqueness.}
+As $K$ is bounded, a disk $E_0 = ((0, 0), 0, R, R)$ of radius $R > 0$
+encloses $K$; put $P_0 = P(R, R) > 0$. By Cramer's rule in the basis
+$\{v_1 - v_0, v_2 - v_0\}$, $\conv(v)$ contains a closed disk
+$\{c_0 + z : \|z\|_2 \le r_0\}$ of radius $r_0 > 0$ around the centroid $c_0$
+of $v$. For any ellipse $F$ enclosing $K$ with $P(F.a, F.b) \le P_0$, write
+$(A, q) = (A_F, q_F)$. Lemma~\ref{lem:PS-basic}(4) gives
+$4\,\lmin(A)^{-1} = 4\max(F.a, F.b) < P(F.a, F.b) \le P_0$, hence
+$\lmin(A) \ge 4/P_0 > 0$. Taking a unit $\lmax(A)$-eigenvector $w$, convexity
+puts $c_0 \pm r_0 w \in \reg(F)$, so the parallelogram law yields
+$r_0^2 \lmax(A)^2 = \|A(r_0 w)\|_2^2 \le 1$ and $\lmax(A) \le r_0^{-1}$. Thus
+$0 < A_{11}, A_{22} \le r_0^{-1}$, $|A_{12}| < r_0^{-1}$, and
+$\|q\|_2 \le 1 + \|A c_0\|_2$ is uniformly bounded. The nonempty compact
+sublevel set $\{(A, q) : 4/P_0 \le \lmin(A) \le \lmax(A) \le r_0^{-1},\;
+\|A p - q\|_2^2 \le 1\;\forall p \in K\}$ therefore admits a minimizer
+$(A_*, q_*)$ of the continuous functional $(A, q) \mapsto \cP(A)$
+(\leandecl{continuousOn\_opPerim\_fst}{3937}), giving an optimal ellipse $E_*$.
+
+If $F$ is also optimal for $K$, write $(A_1, q_1) = (A_{E_*}, q_{E_*})$ and
+$(A_2, q_2) = (A_F, q_F)$, and let $(A_{\mathrm{m}}, q_{\mathrm{m}}) =
+\frac{1}{2}(A_1 + A_2, q_1 + q_2)$. For every $p \in K$,
+\begin{equation}\label{eq:mid-enc}
+  \|A_{\mathrm{m}} p - q_{\mathrm{m}}\|_2^2
+  = \frac{\|A_1 p - q_1\|_2^2 + \|A_2 p - q_2\|_2^2}{2}
+    - \frac{\|(A_1 p - q_1) - (A_2 p - q_2)\|_2^2}{4} \le 1,
+\end{equation}
+so $(A_{\mathrm{m}}, q_{\mathrm{m}})$ encloses $K$. If $A_1 \ne A_2$,
+Proposition~\ref{prop:strict-conv} gives
+$\cP(A_{\mathrm{m}}) < \cP(A_1)$, a contradiction; hence $A_1 = A_2$. Now
+\eqref{eq:mid-enc} gives $\|A_1 p - q_{\mathrm{m}}\|_2^2 \le
+1 - \frac{1}{4}\|q_1 - q_2\|_2^2$ on $K$. If $q_1 \ne q_2$, setting
+$\alpha = \sqrt{\max(1/2, 1 - \frac{1}{4}\|q_1 - q_2\|_2^2)} \in (0, 1)$
+produces a feasible pair $(\alpha^{-1} A_1, \alpha^{-1} q_{\mathrm{m}})$ of
+strictly smaller perimeter $\alpha\,\cP(A_1) < \cP(A_1)$. Thus $q_1 = q_2$ and
+$\reg(F) = \reg(E_*)$ (\leandecl{region\_eq\_of\_leastForSet}{3955}), with
+$F.c = E_*.c$ and $\{F.a, F.b\} = \{E_*.a, E_*.b\}$ by
+Lemma~\ref{lem:spd-inj}.
+
+\smallskip
+\noindent\emph{Step 2: Carath\'eodory certificate for bounded $K$.}
+Define the moment map $m : \R^2 \to \R^5$ by
+$m(y) = (y_1, y_2, y_1 y_2, y_1^2, y_2^2)$ and set
+$g_E = (0, 0, 0, a\,S(a, b), b\,S(b, a)) \in \R^5$ for $E = (c, \theta, a, b)$.
+
+For sufficiency, suppose $K \subseteq \reg(E)$ and
+$g_E = \sum_{j=0}^{m-1} \mu_j\, m(y_j)$ with $\mu_j > 0$,
+$p_j \in \overline{K}$, and $y_j = \coord_E(p_j) \in \Sph$. For any ellipse $F$
+enclosing $K$ (hence $\overline{K}$, as $\reg(F)$ is closed), write
+$H = A_F - A_E = R_\theta^\rmT \bigl(\begin{smallmatrix} h_{11} & h_{12} \\
+h_{12} & h_{22} \end{smallmatrix}\bigr) R_\theta$ and
+$\tilde{k} = R_\theta(q_F - q_E - H c)$. Since
+$R_\theta(p_j - c) = (a y_{j,1}, b y_{j,2})$, one has
+$R_\theta(A_F p_j - q_F) = y_j + w_j$ with
+$w_j = (h_{11} a y_{j,1} + h_{12} b y_{j,2} - \tilde{k}_1,\;
+h_{12} a y_{j,1} + h_{22} b y_{j,2} - \tilde{k}_2)$. From
+$\|y_j + w_j\|_2^2 \le 1 = \|y_j\|_2^2$ we get
+\[
+  h_{11} a y_{j,1}^2 + h_{22} b y_{j,2}^2
+  + h_{12}(a + b) y_{j,1} y_{j,2}
+  - \tilde{k}_1 y_{j,1} - \tilde{k}_2 y_{j,2}
+  = \langle y_j, w_j\rangle \le 0.
+\]
+Weighting by $\mu_j$ and summing over $j$ gives
+$h_{11} a^2 S(a, b) + h_{22} b^2 S(b, a) \le 0$, so
+$P(a, b) \le P(F.a, F.b)$ by \eqref{eq:op-subgrad}.
+
+For necessity, let $E = (c, \theta, a, b)$ be optimal for $K$; the boundary
+contact set $B = \{p \in \overline{K} : \|\coord_E(p)\|_2^2 = 1\}$ is compact, so
+$M = m(\coord_E(B)) \subseteq \R^5$ is compact and contained in
+$\{x \in \R^5 : x_4 + x_5 = 1\}$. By Carath\'eodory's conic theorem in $\R^5$
+(\leandecl{caratheodory\_cone5}{3533}), every element of the convex cone
+$\cone(M)$ is a positive combination of at most five vectors in $M$, and the
+normalization $\sum_j w_j = x_4 + x_5$ makes $\cone(M)$ sequentially compact on
+bounded sets, hence closed. If $g_E \notin \cone(M)$, let $z_0 \in \cone(M)$
+minimize $\|z - g_E\|_2^2$. Then $d = z_0 - g_E \ne 0$ satisfies
+$\langle d, z_0\rangle = 0$, $\langle d, x\rangle \ge 0$ for all $x \in M$, and
+$\langle d, g_E\rangle = d_4 a\,S(a, b) + d_5 b\,S(b, a) = -\|d\|_2^2 < 0$.
+Put $\eta = -\langle d, g_E\rangle / (2 P(a, b)) > 0$, $d_4' = d_4 + \eta$,
+$d_5' = d_5 + \eta$, and
+$\psi(y) = d_1 y_1 + d_2 y_2 + d_3 y_1 y_2 + d_4' y_1^2 + d_5' y_2^2$. By
+Lemma~\ref{lem:PS-basic}(3),
+$d_4' a\,S(a, b) + d_5' b\,S(b, a) = \frac{1}{2}\langle d, g_E\rangle < 0$,
+while $\psi(\coord_E(p)) = \langle d, m(\coord_E(p))\rangle + \eta \ge \eta$ on
+$B$. On the compact set
+$K_\rmint = \{p \in \overline{K} : \psi(\coord_E(p)) \le \eta/2\}$, one has
+$\|\coord_E(p)\|_2^2 \le 1 - \delta$ for some $\delta > 0$. Choosing
+$h_{11} = -d_4'/a$, $h_{22} = -d_5'/b$, and $h_{12} = -d_3/(a + b)$,
+$H = R_\theta^\rmT \bigl(\begin{smallmatrix} h_{11} & h_{12} \\
+h_{12} & h_{22} \end{smallmatrix}\bigr) R_\theta$, and
+$k = H c + R_\theta^\rmT(d_1, d_2)$, every $p \in \overline{K}$ with
+$y = \coord_E(p)$ satisfies
+$\|(A_E + s H) p - (q_E + s k)\|_2^2 = \|y\|_2^2 - 2 s\,\psi(y) + O(s^2)$
+uniformly on $\overline{K}$. For sufficiently small $s > 0$, $(A_E + s H, q_E + s k)$ stays
+feasible on both $K_\rmint$ and $\overline{K} \setminus K_\rmint$, while
+Proposition~\ref{prop:dirderiv} gives
+$\frac{d}{ds}\big|_{s=0} \cP(A_E + s H) =
+d_4' a\,S(a, b) + d_5' b\,S(b, a) < 0$, contradicting optimality of $E$. Thus
+$g_E \in \cone(M)$, proving part (4).
+
+\smallskip
+\noindent\emph{Step 3: Triangles, strict positivity, boundary contact, and
+weight uniqueness.}
+Applying part (4) to the finite set $K = \{v_0, v_1, v_2\}$ and grouping
+repeated vertices yields parts (1) and (2). For part (3), let $\mu$ satisfy
+\eqref{eq:cert-slack}--\eqref{eq:cert-diag}. By Cauchy--Binet and
+Lemma~\ref{lem:PS-basic}(4),
+\begin{align*}
+  \sum_{0 \le i < j \le 2} \mu_i \mu_j (y_{i,1} y_{j,2} - y_{i,2} y_{j,1})^2
+  &= \biggl(\sum_{i=0}^2 \mu_i y_{i,1}^2\biggr)
+     \biggl(\sum_{i=0}^2 \mu_i y_{i,2}^2\biggr)
+     - \biggl(\sum_{i=0}^2 \mu_i y_{i,1} y_{i,2}\biggr)^2 \\
+  &= a\,S(a, b)\,b\,S(b, a) > 0.
+\end{align*}
+If $\mu_0 = 0$, then $\mu_1 y_1 + \mu_2 y_2 = 0$ forces
+$\mu_1 \mu_2 (y_{1,1} y_{2,2} - y_{1,2} y_{2,1}) = 0$, annihilating the entire
+left-hand side; hence $\mu_0 > 0$, and similarly $\mu_1, \mu_2 > 0$. Equation
+\eqref{eq:cert-slack} then implies $\|y_i\|_2^2 = 1$ for $i = 0, 1, 2$, and
+adding the two identities in \eqref{eq:cert-diag} gives
+$\sum_{i=0}^2 \mu_i = a\,S(a, b) + b\,S(b, a) = P(a, b)$. Finally, since
+$\coord_E$ is an invertible affine map, $y$ is noncollinear, so the homogeneous
+system $\sum_{i=0}^2 \delta_i = 0$, $\sum_{i=0}^2 \delta_i y_i = 0$ has only the
+trivial solution and $\mu$ is unique.
+\end{proof}
+
+\section{Acute Moduli, Equilateral Rigidity, and Thin Isosceles Triangles}
+\label{sec:moduli}
+
+\subsection{Acute unit-circle moduli and inverse reconstruction}
+\label{subsec:acute}
+
+\begin{proof}[Proof of Theorem~\ref{thm:virial}\textup{(3)}]
+Let $v$ be noncollinear and $E = (c, \theta, a, b)$ optimal, with positive
+weights $\mu_i > 0$ and $y_i = \coord_E(v_i) \in \Sph$. For any permutation
+$(\alpha, \beta, \gamma)$ of $(0, 1, 2)$, squaring
+$\mu_\beta y_\beta + \mu_\gamma y_\gamma = -\mu_\alpha y_\alpha$ and its cyclic
+shifts yields
+$2\mu_\beta \mu_\gamma \langle y_\beta, y_\gamma\rangle
+= \mu_\alpha^2 - \mu_\beta^2 - \mu_\gamma^2$ and hence
+\begin{equation}\label{eq:acute-factor}
+  2\mu_\alpha \mu_\beta \mu_\gamma\,
+    \langle y_\beta - y_\alpha,\, y_\gamma - y_\alpha\rangle
+  = (\mu_\alpha + \mu_\beta + \mu_\gamma)
+    (\mu_\alpha + \mu_\beta - \mu_\gamma)
+    (\mu_\alpha + \mu_\gamma - \mu_\beta).
+\end{equation}
+Noncollinearity of $y$ with $\sum_i \mu_i y_i = 0$ gives
+$y_{\alpha,1} y_{\beta,2} \ne y_{\alpha,2} y_{\beta,1}$, so
+$\langle y_\alpha, y_\beta\rangle < 1$ and
+$(\mu_\alpha + \mu_\beta)^2 - \mu_\gamma^2
+= 2\mu_\alpha \mu_\beta(1 - \langle y_\alpha, y_\beta\rangle) > 0$, whence
+$\mu_\alpha + \mu_\beta > \mu_\gamma$ and similarly
+$\mu_\alpha + \mu_\gamma > \mu_\beta$. Thus \eqref{eq:acute-factor} shows that
+$y$ is strictly acute, and $0$-homogeneity of $S$ yields
+$(\sum_i \mu_i y_{i,1}^2)/(\sum_i \mu_i y_{i,2}^2)
+= (a\,S(a, b))/(b\,S(b, a)) = \rho(a/b)$.
+
+Conversely, let $y_0, y_1, y_2 \in \Sph$ be noncollinear with $w_i > 0$,
+$\sum_i w_i y_i = 0$, and $\sum_i w_i y_{i,1} y_{i,2} = 0$. Then
+$y_{0,1} y_{1,2} \ne y_{0,2} y_{1,1}$, so Cauchy--Binet gives
+$M_1 M_2 \ge w_0 w_1 (y_{0,1} y_{1,2} - y_{0,2} y_{1,1})^2 > 0$ and
+$M_1, M_2 > 0$. By Lemma~\ref{lem:rho-bij}, a unique $r > 0$ satisfies
+$\rho(r) = M_1/M_2$. For any $c \in \R^2$, $\theta \in \R$, and $b > 0$, put
+$a = b r$, $E = (c, \theta, a, b)$, and
+$v_i = c + R_\theta^\rmT(a y_{i,1}, b y_{i,2})$. Then $\coord_E(v_i) = y_i$,
+$v$ is noncollinear, and $\mu_i = (b\,S(b, a)/M_2)\,w_i > 0$ gives
+$\sum_i \mu_i y_{i,2}^2 = b\,S(b, a)$ and
+$\sum_i \mu_i y_{i,1}^2 = b\,S(b, a)\,\rho(r) = a\,S(a, b)$, certifying $E$ by
+Theorem~\ref{thm:main}(2). Any other $r' > 0$ with this property, tested at
+$(c, \theta, b) = ((0, 0), 0, 1)$, has certificate weights proportional to $w$
+by affine independence of $y$, forcing $\rho(r') = M_1/M_2 = \rho(r)$ and
+$r' = r$.
+\end{proof}
+
+\subsection{Four-way Steiner--centroid--circle--equilateral rigidity}
+\label{subsec:rigidity}
+
+\begin{lemma}[Isotropic unit-circle triples,
+  \leandecl{equiangular\_of\_isotropic\_unit\_triple}{5281},
+  \leandecl{zero\_sum\_unit\_triple\_isotropic}{5406}]
+\label{lem:isotropic}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item If $y_0, y_1, y_2 \in \Sph$ and $\mu_0, \mu_1, \mu_2 > 0$ satisfy
+  $\sum_i \mu_i y_i = 0$, $\sum_i \mu_i y_{i,1} y_{i,2} = 0$, and
+  $\sum_i \mu_i y_{i,1}^2 = \sum_i \mu_i y_{i,2}^2 = C > 0$, then
+  $\mu_0 = \mu_1 = \mu_2 = \frac{2}{3} C$, $y_0 + y_1 + y_2 = 0$, and
+  $\|y_i - y_j\|_2^2 = 3$ for all $i \ne j$.
+\item Conversely, if $y_0, y_1, y_2 \in \Sph$ satisfy $y_0 + y_1 + y_2 = 0$,
+  then $\sum_i y_{i,1} y_{i,2} = 0$ and
+  $\sum_i y_{i,1}^2 = \sum_i y_{i,2}^2 = \frac{3}{2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Identify $y_j$ with $z_j = y_{j,1} + \rmi y_{j,2}$ (expanded in real coordinates
+in Lean). Under (1), $\sum_j \mu_j z_j = 0$ and $\sum_j \mu_j z_j^2 = 0$, so
+$(\mu_0 z_0 + \mu_1 z_1)^2 = \mu_2^2 z_2^2 = -\mu_2(\mu_0 z_0^2 + \mu_1 z_1^2)$,
+or $\mu_0(\mu_0 + \mu_2) z_0^2 + 2\mu_0 \mu_1 z_0 z_1
++ \mu_1(\mu_1 + \mu_2) z_1^2 = 0$. Multiplying by $\bar{z}_0 \bar{z}_1$ and
+taking imaginary parts gives
+$(\mu_1 - \mu_0)(\mu_0 + \mu_1 + \mu_2)(y_{0,1} y_{1,2} - y_{0,2} y_{1,1}) = 0$.
+Since $\mu_0 + \mu_1 + \mu_2 = 2 C > 0$ and
+$y_{0,1} y_{1,2} \ne y_{0,2} y_{1,1}$ by Cauchy--Binet, $\mu_1 = \mu_0$ and
+symmetrically $\mu_2 = \mu_0$; thus $\mu_i = \frac{2}{3} C$, $\sum_i y_i = 0$,
+and $2\langle y_i, y_j\rangle = -1$, so $\|y_i - y_j\|_2^2 = 3$. Under (2),
+$2\langle y_i, y_j\rangle = -1$ gives
+$\rmRe(z_i^2 \bar{z}_j^2) = 2\langle y_i, y_j\rangle^2 - 1 = -1/2$ for
+$i \ne j$, so $|z_0^2 + z_1^2 + z_2^2|^2 = 3 - 3 = 0$, yielding
+$\sum_i y_{i,1} y_{i,2} = 0$ and $\sum_i y_{i,1}^2 = \sum_i y_{i,2}^2 = 3/2$.
+\end{proof}
+
+\begin{lemma}[Steiner area bound,
+  \leandecl{steiner\_area\_bound\_and\_attainment}{5451}]
+\label{lem:steiner}
+Let $v$ be noncollinear with parallelogram area
+$\Delta = |(v_{1,1} - v_{0,1})(v_{2,2} - v_{0,2})
+- (v_{1,2} - v_{0,2})(v_{2,1} - v_{0,1})| > 0$. Every ellipse $F$ enclosing $v$
+satisfies $F.a \cdot F.b \ge \Delta/(3\sqrt{3})$, with equality forcing
+$F.c = \frac{1}{3}(v_0 + v_1 + v_2)$, and equality is attained by some
+enclosing ellipse $E_{\mathrm{St}}$.
+\end{lemma}
+
+\begin{proof}
+Set $g = \frac{1}{3}(v_0 + v_1 + v_2)$, $f_1 = v_0 - g$,
+$f_2 = (v_1 - v_2)/\sqrt{3}$, and $y_0^* = (1, 0)$,
+$y_1^* = (-1/2, \sqrt{3}/2)$, $y_2^* = (-1/2, -\sqrt{3}/2)$, so
+$v_i = g + y_{i,1}^* f_1 + y_{i,2}^* f_2$ and
+$|\det[f_1\; f_2]| = \Delta/(3\sqrt{3})$. For any enclosing ellipse $F$, put
+$w_c = \coord_F(g)$ and $T = D_{F.a, F.b} R_{F.\theta} [f_1\; f_2]$. Using
+$\|T\|_\rmF^2 \ge 2|\det T|$,
+\[
+  3 \ge \sum_{i=0}^2 \|\coord_F(v_i)\|_2^2
+  = 3\|w_c\|_2^2 + \frac{3}{2}\|T\|_\rmF^2
+  \ge 3\|w_c\|_2^2 + 3|\det T|
+  = 3\|w_c\|_2^2 + \frac{\Delta}{\sqrt{3}\, F.a\, F.b},
+\]
+so $F.a \cdot F.b \ge \Delta/(3\sqrt{3})$, with equality forcing $w_c = 0$ and
+$F.c = g$. Diagonalizing $Q = f_1 f_1^\rmT + f_2 f_2^\rmT$ with center $g$ and
+semiaxes $\sqrt{\lmin(Q)}, \sqrt{\lmax(Q)}$ makes $T$ orthogonal and attains
+equality with $\|\coord_{E_{\mathrm{St}}}(v_i)\|_2^2 = \|y_i^*\|_2^2 = 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity}]
+If (1) holds, comparison with $E_{\mathrm{St}}$ in Lemma~\ref{lem:steiner} gives
+$E.a \cdot E.b = \Delta/(3\sqrt{3})$ and hence (2). If (2) holds, then
+$y_i = \coord_E(v_i) \in \Sph$ satisfies $\sum_i y_i = 0$; affine independence
+forces equal certificate weights $\mu_i = \frac{1}{3} P(E.a, E.b)$, and
+Lemma~\ref{lem:isotropic}(2) yields
+$E.a\,S(E.a, E.b) = \frac{1}{2} P(E.a, E.b) = E.b\,S(E.b, E.a)$, so
+$\rho(E.a/E.b) = 1$ and $E.a = E.b$ by Lemma~\ref{lem:rho-bij}, proving (3). If
+(3) holds with $E.a = E.b = R$, then
+$E.a\,S(E.a, E.b) = E.b\,S(E.b, E.a) = \pi R > 0$, so
+Lemma~\ref{lem:isotropic}(1) gives $\|v_i - v_j\|_2 = \sqrt{3}\, R > 0$ for
+$i \ne j$, proving (4). Finally, if (4) holds with side length $s > 0$, the
+circumcircle $E_c$ centered at $\frac{1}{3}(v_0 + v_1 + v_2)$ of radius
+$R = s/\sqrt{3}$ has zero-sum unit coordinates and is certified by
+$\mu_i = \frac{2}{3}\pi R$ via Lemma~\ref{lem:isotropic}(2). By
+Theorem~\ref{thm:main}(1)--(2), $\{E.a, E.b\} = \{R, R\}$, and since
+$\Delta = \frac{\sqrt{3}}{2} s^2$ we have
+$E.a \cdot E.b = s^2/3 = \Delta/(3\sqrt{3}) \le F.a \cdot F.b$ for all enclosing
+$F$ by Lemma~\ref{lem:steiner}, establishing (1).
+\end{proof}
+
+\subsection{Symmetric reduction and thin-isosceles asymptotics}
+\label{subsec:iso}
+
+\begin{proof}[Proof of Theorem~\ref{thm:iso}]
+Fix $h, \varepsilon > 0$. Since $T_{\varepsilon, h}$ has parallelogram area
+$2\varepsilon h > 0$, it is noncollinear. On $(0, 1)$, the continuous function
+$\varphi(u) = \rho((h/\varepsilon) u) - (1 - u^2)/(2 u^2)$ is strictly
+increasing by Lemma~\ref{lem:rho-bij}. At
+$u_- = \min(1/2, \varepsilon/(2 h)) \in (0, 1/2]$ we have
+$\rho((h/\varepsilon) u_-) < 1 < 3/2 \le (1 - u_-^2)/(2 u_-^2)$, while
+$\varphi(u) \to \rho(h/\varepsilon) > 0$ as $u \uparrow 1$, so $\varphi$ has a
+unique root $u = u(\varepsilon) \in (0, 1)$.
+
+Define $c_y, a, b$ by \eqref{eq:iso-params} and set
+$E_\varepsilon = ((0, c_y), 0, a, b)$, $s_u = 2 u/(1 + u^2) > 0$, and
+$c_u = (1 - u^2)/(1 + u^2) > 0$. Then $s_u^2 + c_u^2 = 1$,
+$\coord_{E_\varepsilon}(\pm\varepsilon, 0) = (\pm s_u, -c_u)$, and
+$\coord_{E_\varepsilon}(0, h) = (0, 1)$. Taking
+$\mu_0 = \mu_1 = \mu_* := a\,S(a, b)/(2 s_u^2) > 0$ and $\mu_2 = 2\mu_* c_u > 0$,
+the three sums in \eqref{eq:cert-zero} vanish,
+$\sum_i \mu_i y_{i,1}^2 = 2\mu_* s_u^2 = a\,S(a, b)$, and since
+$b/a = (h/\varepsilon) u$,
+\[
+  \sum_{i=0}^2 \mu_i y_{i,2}^2
+  = 2\mu_* c_u(1 + c_u)
+  = 2\mu_* s_u^2 \cdot \frac{1 - u^2}{2 u^2}
+  = a\,S(a, b)\,\rho\Bigl(\frac{b}{a}\Bigr)
+  = b\,S(b, a).
+\]
+Hence $E_\varepsilon$ is optimal by Theorem~\ref{thm:main}(2). Comparing $u$
+against $u_0 = 1/\sqrt{3}$, where $(1 - u_0^2)/(2 u_0^2) = 1 = \rho(1)$ and
+$h(1 - u_0^2)/2 = h/3$, yields part (2).
+
+For part (3), write $\tau = h/\varepsilon \to \infty$ as
+$\varepsilon \downarrow 0$ and $r(\varepsilon) = \tau u(\varepsilon)$. Given
+$\delta \in (0, 1)$, once $\tau\delta > \max(1, (1 - \delta^2)/(2\delta^2))$
+Lemma~\ref{lem:rho-bij} gives
+$\rho(\tau\delta) > \tau\delta > (1 - \delta^2)/(2\delta^2)$, so
+$u(\varepsilon) < \delta$; thus $u(\varepsilon) \to 0$ and
+$c_y(\varepsilon) \to h/2$. Given $M \ge 1$, once
+$\tau > M(2 + \sqrt{2\rho(M) + 1})$ every $r < M$ obeys
+$\rho(r) < \rho(M) < (\tau^2 - r^2)/(2 r^2)$, forcing $r(\varepsilon) \ge M$;
+thus $r(\varepsilon) \to \infty$. Rewriting \eqref{eq:iso-balance} as
+$2 r^2 \rho(r) = \tau^2(1 - u^2)$ and applying Lemma~\ref{lem:log-asymp} gives
+\begin{equation}\label{eq:r4-lim}
+  \frac{2 r(\varepsilon)^4}{\tau^2 \log r(\varepsilon)}
+  = \frac{1 - u(\varepsilon)^2}
+         {\rho(r(\varepsilon))\log r(\varepsilon)/r(\varepsilon)^2}
+  \longrightarrow 1 \qquad (\varepsilon \downarrow 0).
+\end{equation}
+Taking logarithms in \eqref{eq:r4-lim} and dividing by
+$2\log r(\varepsilon) \to \infty$ (using $(\log x)/x \to 0$,
+\leandecl{tendsto\_log\_div\_r\_atTop}{1725}) gives
+$\log r(\varepsilon)/\log\tau \to 1/2$, and substituting back into
+\eqref{eq:r4-lim} yields
+\begin{equation}\label{eq:r4-tau}
+  \frac{r(\varepsilon)^4}{\tau^2 \log\tau} \longrightarrow \frac{1}{4},
+  \qquad
+  \frac{u(\varepsilon)^2 \tau}{\sqrt{\log\tau}} \longrightarrow \frac{1}{2}.
+\end{equation}
+Therefore $(h/2 - c_y(\varepsilon))/(\varepsilon\sqrt{\log\tau})
+= \frac{1}{2} u(\varepsilon)^2 \tau/\sqrt{\log\tau} \to 1/4$. Once
+$r(\varepsilon) \ge 2$, we have $m(\varepsilon) = a(\varepsilon) < b(\varepsilon)$
+and
+$m(\varepsilon)^4 \log\tau / (h\varepsilon)^2
+= (1 + u(\varepsilon)^2)^4 / (16\, r(\varepsilon)^4/(\tau^2\log\tau)) \to 1/4$.
+Finally, from
+$P(a, b) = 4 b + a(P(r, 1) - 4 r)$ and $4 b - 2 h = 2 h u^2$, we obtain
+\[
+  \frac{\Pout(T_{\varepsilon, h}) - 2 h}{\varepsilon\sqrt{\log\tau}}
+  = 2\,\frac{u^2 \tau}{\sqrt{\log\tau}}
+    + \frac{1 + u^2}{2} \cdot \frac{\sqrt{\log\tau}}{u^2 \tau}
+      \cdot \frac{r\,(P(r, 1) - 4 r)}{\log r}
+      \cdot \frac{\log r}{\log\tau},
+\]
+which tends to $2 \cdot \frac{1}{2} + \frac{1}{2} \cdot 2 \cdot 2 \cdot
+\frac{1}{2} = 2$ by \eqref{eq:r4-tau} and Lemma~\ref{lem:log-asymp}.
+\end{proof}
+
+\section{Inscribed Ellipse Supremum and Outer-to-Inner Perimeter Ratio}
+\label{sec:ratio}
+
+\subsection{Central symmetrization and corner non-differentiability}
+\label{subsec:inscribed}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ratio}\textup{(1)}]
+Let $v$ be noncollinear and let $E = (c, \theta, a, b)$ satisfy
+$\reg(E) \subseteq \conv(v)$. Write $c = \sum_{i=0}^2 w_i v_i$ in unique
+barycentric coordinates with $w_i \ge 0$ and $\sum_i w_i = 1$. In direction
+$u_t = (\cos t, \sin t)$, the centered ellipse $E - c$ has support half-width
+$h_E(t) = \sigma(a, b, t - \theta)$, satisfying
+$\int_0^{2\pi} h_E(t)\, dt = P(a, b)$ and attained at the antipodal points
+$c \pm z_t \in \reg(E) \subseteq \conv(v)$ with
+$z_t = R_\theta^\rmT(a^2\cos(t - \theta)/h_E(t), b^2\sin(t - \theta)/h_E(t))$.
+If $c \pm z_t = \sum_i w_i^\pm v_i$, barycentric uniqueness gives
+$\frac{1}{2}(w_i^+ + w_i^-) = w_i$, so
+$\delta_i = \frac{1}{2}(w_i^+ - w_i^-)$ obeys $\sum_i \delta_i = 0$,
+$|\delta_i| \le w_i$, and $h_E(t) = \sum_{i=0}^2 \delta_i \langle v_i, u_t\rangle$.
+Set $s_0 = \|v_1 - v_2\|_2$, $s_1 = \|v_2 - v_0\|_2$, and
+$s_2 = \|v_0 - v_1\|_2$, and note that
+$\int_0^{2\pi} |\langle e, u_t\rangle|\, dt = 4\|e\|_2$ for all $e \in \R^2$.
+
+\smallskip
+\noindent\emph{Case 1: $w_i \le 1/2$ for all $i$.}
+Set $\gamma_i = 1 - 2 w_i \ge 0$, so $\gamma_0 + \gamma_1 + \gamma_2 = 1$ and
+$w_i = (\gamma_j + \gamma_k)/2$ for $\{i, j, k\} = \{0, 1, 2\}$. Ordering
+$\alpha_i = \langle v_i, u_t\rangle$ as $\alpha_p \le \alpha_q \le \alpha_r$
+gives
+\[
+  h_E(t) = (-\delta_p)(\alpha_q - \alpha_p) + \delta_r(\alpha_r - \alpha_q)
+  \le w_p(\alpha_q - \alpha_p) + w_r(\alpha_r - \alpha_q) = \Phi(t),
+\]
+where $\Phi(t) = \frac{\gamma_0}{2}|\langle v_2 - v_1, u_t\rangle|
++ \frac{\gamma_1}{2}|\langle v_0 - v_2, u_t\rangle|
++ \frac{\gamma_2}{2}|\langle v_1 - v_0, u_t\rangle|$ satisfies
+$\int_0^{2\pi} \Phi(t)\, dt = 2(\gamma_0 s_0 + \gamma_1 s_1 + \gamma_2 s_2)
+\le 2\smax(v)$. Choose $k$ with $\gamma_k > 0$, write the opposite edge vector
+as $e_k = s_k(\cos\alpha, \sin\alpha)$ with $s_k > 0$, and put
+$t_0 = \alpha + \pi/2$ so that $\langle e_k, u_{t_0 + \tau}\rangle =
+-s_k\sin\tau$. For $0 < \tau < \pi/2$, the $k$-th term of
+$\Phi(t_0 + \tau) + \Phi(t_0 - \tau) - 2\Phi(t_0)$ equals
+$\gamma_k s_k \sin\tau$, while $u_{t_0 + \tau} + u_{t_0 - \tau} =
+2\cos\tau\, u_{t_0}$ bounds every edge difference below by
+$-2(1 - \cos\tau)|\langle e, u_{t_0}\rangle|$. Dividing by $\tau$ and letting
+$\tau \downarrow 0$ yields
+$\liminf_{\tau \downarrow 0}
+(\Phi(t_0 + \tau) + \Phi(t_0 - \tau) - 2\Phi(t_0))/\tau \ge \gamma_k s_k > 0$,
+whereas differentiability of $h_E$ at $t_0$ forces the same symmetric
+difference quotient of $h_E$ to tend to $0$. Hence $h_E \ne \Phi$, and
+continuity implies $P(a, b) < \int_0^{2\pi} \Phi(t)\, dt \le 2\smax(v)$.
+
+\smallskip
+\noindent\emph{Case 2: $w_k > 1/2$ for some $k$.}
+Letting $i, j$ be the remaining indices, $w_i + w_j = 1 - w_k < 1/2$ and
+$h_E(t) \le w_i|\langle v_i - v_k, u_t\rangle|
++ w_j|\langle v_j - v_k, u_t\rangle|$, which integrates to
+$P(a, b) \le 4(w_i + w_j)\smax(v) < 2\smax(v)$.
+
+\smallskip
+To reach the supremum (\leandecl{exists\_inscribed\_needle}{6805}), choose a
+longest side $(v_i, v_j)$ of length $\smax(v)$ with opposite vertex $v_k$ and
+direction angle $\theta$, and express
+$(-\sin\theta, \cos\theta) = \beta_1(v_j - v_i) + \beta_2(v_k - v_i)$. For each
+$\eta \in (0, 1/4)$, the needle ellipse $E_\eta$ centered at
+$\frac{1 - \eta}{2}(v_i + v_j) + \eta v_k$ with angle $\theta$,
+$a_\eta = \frac{1 - 2\eta}{2}\smax(v) > 0$, and
+$b_\eta = (\eta/4)/(|\beta_1| + |\beta_2| + 1) > 0$ satisfies
+$\reg(E_\eta) \subseteq \conv(v)$ and
+$P(a_\eta, b_\eta) > 4 a_\eta = 2(1 - 2\eta)\smax(v)$. Sending
+$\eta \downarrow 0$ yields $\Pin(v) = 2\smax(v)$.
+\end{proof}
+
+\subsection{Jung upper bound, rigidity, and exact range $(1, \pi/\sqrt{3}]$}
+\label{subsec:jung}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ratio}\textup{(2)--(3)}]
+Let $v$ be noncollinear with optimal enclosing ellipse $E$, so
+$\Pout(v) = P(E.a, E.b)$ and $\Pin(v) = 2\smax(v)$. With $y_i = \coord_E(v_i)
+\in \Sph$, every pair $(i, j)$ satisfies
+$\|v_i - v_j\|_2^2 \le \max(E.a, E.b)^2\|y_i - y_j\|_2^2 \le
+4\max(E.a, E.b)^2$, so $2\smax(v) \le 4\max(E.a, E.b) < P(E.a, E.b)$ and
+$\cR(v) > 1$.
+
+For the upper bound (\leandecl{jung\_circle\_triangle}{7520}; compare Jung
+\cite{Jung1901}), write $M = \smax(v)$ and let $s_0, s_1, s_2$ be the side
+lengths. If $s_i^2 + s_j^2 \le s_k^2$ for some permutation, the circle centered
+at the midpoint $p_\rmmid = \frac{1}{2}(v_i + v_j)$ of radius $M/2$ encloses $v$
+since $4\|v_k - p_\rmmid\|_2^2 + s_k^2 = 2(s_i^2 + s_j^2) \le 2 M^2$, giving
+$\Pout(v) \le \pi M < (2\pi/\sqrt{3}) M$ and $\cR(v) \le \pi/2 < \pi/\sqrt{3}$.
+Otherwise $v$ is strictly acute, and its circumradius $R > 0$ satisfies
+$d^2 R^2 = s_0^2 s_1^2 s_2^2$ with
+$d^2 = 2(s_0^2 s_1^2 + s_1^2 s_2^2 + s_2^2 s_0^2) - s_0^4 - s_1^4 - s_2^4 > 0$.
+Putting $z = M^2$ and letting $x, y$ be the remaining two squared side lengths
+($0 < x, y \le z < x + y$), the factorization
+\begin{equation}\label{eq:jung-id}
+  z\bigl(2(x y + y z + z x) - x^2 - y^2 - z^2\bigr) - 3 x y z
+  = z\Bigl((z - x)(z - y)
+      + \bigl((z - x) + (z - y)\bigr)(x + y - z)\Bigr) \ge 0
+\end{equation}
+gives $3 R^2 \le M^2$, so $\Pout(v) \le 2\pi R \le (2\pi/\sqrt{3}) M$ and
+$\cR(v) \le \pi/\sqrt{3}$. Equality $\cR(v) = \pi/\sqrt{3}$ forces $v$ to be
+acute with $3 R^2 = M^2$, making the right-hand side of \eqref{eq:jung-id}
+vanish and hence $x = y = z$. Conversely, if $v$ is equilateral of side $s$,
+Theorem~\ref{thm:rigidity} gives $\Pout(v) = 2\pi s/\sqrt{3}$ and
+$\cR(v) = \pi/\sqrt{3}$.
+
+For surjectivity onto $(1, \pi/\sqrt{3}]$, define
+$\psi(\varepsilon) = \cR(T_{\varepsilon, 1})$ on $(0, \varepsilon_0]$ with
+$\varepsilon_0 = 1/\sqrt{3}$. Then $\psi(\varepsilon_0) = \pi/\sqrt{3}$ and
+$\smax(T_{\varepsilon, 1}) = \sqrt{\varepsilon^2 + 1}$. For
+$0 < \varepsilon_1 \le \varepsilon_2$, the inclusions
+$\conv(T_{\varepsilon_1, 1}) \subseteq \conv(T_{\varepsilon_2, 1}) \subseteq
+(\varepsilon_2/\varepsilon_1)\,\conv(T_{\varepsilon_1, 1})$ imply
+$\Pout(T_{\varepsilon_1, 1}) \le \Pout(T_{\varepsilon_2, 1}) \le
+(\varepsilon_2/\varepsilon_1)\Pout(T_{\varepsilon_1, 1})$, so $\psi$ is
+continuous on $(0, \varepsilon_0]$. Since $\Pout(T_{\varepsilon, 1}) \to 2$ and
+$\psi(\varepsilon) \to 1$ as $\varepsilon \downarrow 0$ by
+Theorem~\ref{thm:iso}(3), the intermediate value theorem realizes every value
+in $(1, \pi/\sqrt{3}]$.
+\end{proof}
+
+\subsection{Numerical illustrations}\label{subsec:numerics}
+
+Table~\ref{tab:examples} lists representative triangles computed from the
+five-moment equations \eqref{eq:cert-zero}--\eqref{eq:cert-diag}, illustrating
+Theorems~\ref{thm:main}--\ref{thm:ratio}. Along the thin isosceles family
+$T_{\varepsilon, 1}$ for $\varepsilon = 10^{-1}, 10^{-2}, 10^{-3}, 10^{-4}$,
+the unique root of \eqref{eq:iso-balance} yields center heights
+$c_y(\varepsilon) = 0.456109$, $0.494104$, $0.499292$, and $0.499919$ inside
+$(1/3, 1/2)$, with normalized ratios
+\[
+  \frac{1/2 - c_y(\varepsilon)}{\frac{1}{4}\varepsilon\sqrt{\log(1/\varepsilon)}}
+  \in \{1.1570,\, 1.0990,\, 1.0783,\, 1.0659\}
+\]
+converging slowly to $1$ owing to the
+$(\log\log(1/\varepsilon))/\log(1/\varepsilon)$ term in \eqref{eq:r4-lim}.
+
+\begin{table}[ht]
+\centering
+\caption{Least-perimeter enclosing semiaxes (ordered $a \ge b$), optimal outer
+perimeter $\Pout(v)$, supremal inner perimeter $\Pin(v) = 2\smax(v)$, and ratio
+$\cR(v)$ for representative triangles.}\label{tab:examples}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Triangle vertices & Semiaxes $(a, b)$ & $\Pout(v)$ & $\Pin(v)$ & $\cR(v)$ \\
+\midrule
+$(0, 0), (1, 0), (1/2, \sqrt{3}/2)$ & $(1/\sqrt{3}, 1/\sqrt{3})$ & $3.627599$ & $2.000000$ & $1.813799 = \pi/\sqrt{3}$ \\
+$(0, 0), (3, 0), (0, 4)$ & $(2.69718, 1.76688)$ & $14.176923$ & $10.000000$ & $1.417692$ \\
+$(0, 0), (4, 0), (3/10, 1/2)$ & $(2.06458, 0.53942)$ & $8.898810$ & $8.000000$ & $1.112351$ \\
+$(0, 0), (10, 0), (5, 1/5)$ & $(5.00008, 0.19887)$ & $20.065387$ & $20.000000$ & $1.003269$ \\
+$(-10^{-3}, 0), (10^{-3}, 0), (0, 1)$ & $(0.50071, 0.01330)$ & $2.006025$ & $2.000001$ & $1.003012$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Overview of the Lean 4 Formalization}\label{sec:lean}
+
+Every result in this paper is formalized in Lean 4 inside the module
+\leanid{Mathoverflow429112.lean} (in namespace \leanid{Mathoverflow429112}), using
+only four foundational Mathlib imports for logarithms, square roots,
+trigonometric derivatives, and interval-integral calculus. All $2 \times 2$
+spectral lemmas, uniform differentiation under the integral sign via
+\eqref{eq:sqrt-rem}, Carath\'eodory's conic theorem and closed-cone separation
+in $\R^5$, complete-elliptic-integral logarithmic expansions, Steiner and Jung
+bounds, and central-symmetrization estimates are proved from scratch, and all
+ten exported theorems depend only on the standard axioms \leanid{propext},
+\leanid{Classical.choice}, and \leanid{Quot.sound}:
+\begin{itemize}[leftmargin=1.8em]
+\item \leandecl{perimeter\_and\_axisSlope\_calculus}{1114} together with
+  \leandecl{virialRatio\_bijection\_and\_asymptotics}{1855}:
+  Lemmas~\ref{lem:PS-basic}--\ref{lem:log-asymp} and
+  Theorem~\ref{thm:virial}(1)--(2).
+\item \leandecl{mathoverflow\_429112}{4825}, the uniqueness and sum theorem
+  \leandecl{certificate\_weights\_unique\_pos\_and\_sum}{4849}, and the
+  general bounded-set extension
+  \leandecl{least\_perimeter\_ellipse\_for\_set}{4902}:
+  Lemma~\ref{lem:spd-inj}, Propositions~\ref{prop:strict-conv} and
+  \ref{prop:dirderiv}, and Theorem~\ref{thm:main}(1)--(4), including the full
+  statement answering \cite{Nandakumar2022}.
+\item \leandecl{acute\_angle\_moduli\_parametrization}{5122}:
+  Theorem~\ref{thm:virial}(3).
+\item \leandecl{steiner\_centroid\_circle\_equilateral\_iff}{5702}:
+  Lemmas~\ref{lem:isotropic}--\ref{lem:steiner} and Theorem~\ref{thm:rigidity}.
+\item \leandecl{thin\_isosceles\_asymptotics}{6163}:
+  Theorem~\ref{thm:iso}(1)--(3).
+\item \leandecl{inscribed\_perimeter\_sup\_and\_unattained}{6958} and
+  \leandecl{perimeterRatio\_range\_and\_equilateral\_rigidity}{7754}:
+  Theorem~\ref{thm:ratio}(1)--(3).
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{Behrend1938}
+F.~Behrend, \emph{\"Uber die kleinste umbeschriebene und die gr\"osste
+einbeschriebene Ellipse eines konvexen Bereichs}, Math. Ann. \textbf{115}
+(1938), no.~1, 379--411, \doi{10.1007/BF01448948}.
+
+\bibitem{Bhatia1997}
+R.~Bhatia, \emph{Matrix Analysis}, Graduate Texts in Mathematics, vol.~169,
+Springer-Verlag, New York, 1997, \doi{10.1007/978-1-4612-0653-8}.
+
+\bibitem{DanzerLaugwitzLenz1957}
+L.~Danzer, D.~Laugwitz, and H.~Lenz, \emph{\"Uber das L\"ownersche Ellipsoid
+und sein Analogon unter den einem Eik\"orper einbeschriebenen Ellipsoiden},
+Arch. Math. \textbf{8} (1957), no.~3, 214--219,
+\doi{10.1007/BF01899996}.
+
+\bibitem{Firey1964}
+W.~J. Firey, \emph{Some applications of means of convex bodies}, Pacific J.
+Math. \textbf{14} (1964), no.~1, 53--60, \doi{10.2140/pjm.1964.14.53}.
+
+\bibitem{GartnerSchonherr1998}
+B.~G\"artner and S.~Sch\"onherr, \emph{Exact primitives for smallest enclosing
+ellipses}, Inform. Process. Lett. \textbf{68} (1998), no.~1, 33--38,
+\doi{10.1016/S0020-0190(98)00132-X}.
+
+\bibitem{Gruber2008}
+P.~M. Gruber, \emph{Application of an idea of Vorono\u{\i} to John type
+problems}, Adv. Math. \textbf{218} (2008), no.~2, 309--351,
+\doi{10.1016/j.aim.2007.12.005}.
+
+\bibitem{Gruber2011}
+P.~M. Gruber, \emph{John and Loewner ellipsoids}, Discrete Comput. Geom.
+\textbf{46} (2011), no.~4, 776--788, \doi{10.1007/s00454-011-9354-8}.
+
+\bibitem{John1948}
+F.~John, \emph{Extremum problems with inequalities as subsidiary conditions},
+in \emph{Studies and Essays Presented to R.~Courant on his 60th Birthday,
+January 8, 1948}, Interscience Publishers, New York, 1948, pp.~187--204;
+reprinted in \emph{Fritz John: Collected Papers}, vol.~2, Birkh\"auser, Boston,
+1985, pp.~543--560, \doi{10.1007/978-1-4612-5412-6_25}.
+
+\bibitem{Jung1901}
+H.~Jung, \emph{Ueber die kleinste Kugel, die eine r\"aumliche Figur
+einschliesst}, J. Reine Angew. Math. \textbf{123} (1901), 241--257,
+\doi{10.1515/crll.1901.123.241}.
+
+\bibitem{Kalman2008}
+D.~Kalman, \emph{An elementary proof of Marden's theorem}, Amer. Math. Monthly
+\textbf{115} (2008), no.~4, 330--338,
+\doi{10.1080/00029890.2008.11920532}.
+
+\bibitem{Lasserre2015}
+J.~B. Lasserre, \emph{A generalization of L\"owner--John's ellipsoid theorem},
+Math. Program. \textbf{152} (2015), no.~1--2, 559--591,
+\doi{10.1007/s10107-014-0798-5}.
+
+\bibitem{Lewis1996}
+A.~S. Lewis, \emph{Derivatives of spectral functions}, Math. Oper. Res.
+\textbf{21} (1996), no.~3, 576--588, \doi{10.1287/moor.21.3.576}.
+
+\bibitem{MindaPhelps2008}
+D.~Minda and S.~Phelps, \emph{Triangles, ellipses, and cubic polynomials},
+Amer. Math. Monthly \textbf{115} (2008), no.~8, 679--689,
+\doi{10.1080/00029890.2008.11920581}.
+
+\bibitem{Nandakumar2018}
+R.~Nandakumar, \emph{Oriented convex containers of polygons}, preprint (2018),
+\texttt{arXiv:1802.10447}.
+
+\bibitem{Nandakumar2022}
+Nandakumar~R, \emph{Ellipse of least perimeter that contains a given triangle},
+MathOverflow Question 429112, posted August 24, 2022 (revised October 8, 2022),
+\url{https://mathoverflow.net/questions/429112}.
+
+\bibitem{Schneider1993}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, Encyclopedia
+of Mathematics and its Applications, vol.~44, Cambridge University Press,
+Cambridge, 1993, \doi{10.1017/CBO9780511526282}.
+
+\end{thebibliography}
+
+\end{document}

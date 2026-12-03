@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow429112.perimeter_and_axisSlope_calculus",
+    "Mathoverflow429112.virialRatio_bijection_and_asymptotics",
+    "Mathoverflow429112.mathoverflow_429112",
+    "Mathoverflow429112.certificate_weights_unique_pos_and_sum",
+    "Mathoverflow429112.least_perimeter_ellipse_for_set",
+    "Mathoverflow429112.acute_angle_moduli_parametrization",
+    "Mathoverflow429112.steiner_centroid_circle_equilateral_iff",
+    "Mathoverflow429112.thin_isosceles_asymptotics",
+    "Mathoverflow429112.inscribed_perimeter_sup_and_unattained",
+    "Mathoverflow429112.perimeterRatio_range_and_equilateral_rigidity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
